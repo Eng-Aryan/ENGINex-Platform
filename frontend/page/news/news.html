@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.setAttribute("data-theme",localStorage.getItem("ti-theme")||"dark");</script><!-- anti-flash -->
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ENGINex News — ENGINex</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+<link rel="stylesheet" href="../../ti.css"/>
+<script src="../../ti.js" defer></script>
+
+<style>.main-wrap{flex:1;margin-left:240px;transition:margin-left .3s;min-height:100vh}.main-wrap.sb-closed{margin-left:62px}</style>
+</head><body>
+<div class="page-wrap"><div class="sidebar" id="sidebar">
+    <div class="sb-logo-area">
+      <img src="../../logo.png" class="sb-logo-img" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="sb-logo-name">ENGINex</span>
+    </div>
+    <div class="sb-nav">
+      <a href="../../index.html" class="sb-btn"><i class="bi bi-house-fill"></i><span>Home</span></a>
+      <a href="../../page/boq_ai/boq.html" class="sb-btn"><i class="bi bi-calculator-fill"></i><span>BOQ AI</span></a>
+      <a href="../../page/field_team/field.html" class="sb-btn"><i class="bi bi-people-fill"></i><span>Field Team</span></a>
+            <a href="../../page/job/job.html" class="sb-btn"><i class="bi bi-briefcase-fill"></i><span>Job Center</span></a>
+      <a href="../../page/library/index.html" class="sb-btn"><i class="bi bi-book-half"></i><span>Library</span></a>
+      <a href="../../page/news/news.html" class="sb-btn active"><i class="bi bi-megaphone-fill"></i><span>News</span></a>
+      <a href="../../page/estate/estate.html" class="sb-btn"><i class="bi bi-buildings-fill"></i><span>Estate</span></a>
+      <a href="../../page/album/index.html" class="sb-btn"><i class="bi bi-mortarboard-fill"></i><span>Courses</span></a>
+      <a href="../../page/club/club.html" class="sb-btn"><i class="bi bi-award-fill"></i><span>ENGINex Club</span></a>
+      <a href="../../page/materials/mat.html" class="sb-btn"><i class="bi bi-bricks"></i><span>Materials</span></a>
+      <a href="../../page/calculator/calc.html" class="sb-btn"><i class="bi bi-calculator"></i><span>Calculator</span></a>
+      <a href="../../page/contact/contact.html" class="sb-btn"><i class="bi bi-envelope-fill"></i><span>Contact</span></a>
+      <a href="../../page/profile/profile.html" class="sb-btn"><i class="bi bi-person-circle"></i><span>My Profile</span></a>
+    </div>
+    <div class="sb-footer">
+      <button class="sb-theme-btn" onclick="TI_toggleTheme()">
+        <i class="bi bi-moon-fill"></i><span> Dark Mode</span>
+      </button>
+      <div class="sb-footer-txt">ENGINex Platform</div>
+    </div>
+  </div>
+  <div class="main-wrap" id="mainWrap" id="mainWrap"><div class="topbar" id="topbar">
+      <button class="tog-btn" onclick="toggleSB()"><i class="bi bi-list"></i></button>
+      <img src="../../logo.png" class="tb-logo" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="tb-title">📰 ENGINex News</span><span class="tb-badge">Engineering Updates</span>
+      <div class="tb-right">
+        
+        <button class="tb-theme-btn" id="topbarThemeBtn" onclick="TI_toggleTheme()">
+          <i class="bi bi-moon-fill" id="topbarThemeIcon"></i>
+          <span id="topbarThemeLabel"> Dark Mode</span>
+        </button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="hero" style="background:linear-gradient(135deg,#1a3a6e,#2563eb)">
+        <h1>Engineering News</h1>
+        <p>Stay informed on construction, infrastructure, materials and careers across Kurdistan and Iraq.</p>
+      </div>
+      <div class="card-grid"><div class="img-card" onclick="showNews(0)" style="cursor:pointer">
+  <img src="image/1.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-blue" style="margin-bottom:8px;display:inline-flex">Infrastructure</span>
+    <div class="img-card-title">Kurdistan Bridge Project Begins</div>
+    <p class="img-card-sub" style="margin-top:6px">A $45M 4-lane cable-stay bridge connecting eastern districts of Sulaymaniyah.</p>
+    <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="event.stopPropagation();showNews(0)">Read More →</button>
+  </div>
+</div><div class="img-card" onclick="showNews(1)" style="cursor:pointer">
+  <img src="image/2.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-green" style="margin-bottom:8px;display:inline-flex">Education</span>
+    <div class="img-card-title">IBC 2021 Update Workshop</div>
+    <p class="img-card-sub" style="margin-top:6px">CPD-certified workshop on IBC 2021 — free for ENGINex Club members.</p>
+    <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="event.stopPropagation();showNews(1)">Read More →</button>
+  </div>
+</div><div class="img-card" onclick="showNews(2)" style="cursor:pointer">
+  <img src="image/20251118_011754.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-purple" style="margin-bottom:8px;display:inline-flex">Materials</span>
+    <div class="img-card-title">Steel Prices Q2 2026</div>
+    <p class="img-card-sub" style="margin-top:6px">Rebar prices stabilise: Ø16 at 1,850 IQD/kg in Sulaymaniyah market.</p>
+    <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="event.stopPropagation();showNews(2)">Read More →</button>
+  </div>
+</div><div class="img-card" onclick="showNews(3)" style="cursor:pointer">
+  <img src="image/3.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-yellow" style="margin-bottom:8px;display:inline-flex">Real Estate</span>
+    <div class="img-card-title">New Residential Complex Opens</div>
+    <p class="img-card-sub" style="margin-top:6px">TI Estate launches 200-unit complex in Sulaymaniyah expansion zone.</p>
+    <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="event.stopPropagation();showNews(3)">Read More →</button>
+  </div>
+</div><div class="img-card" onclick="showNews(4)" style="cursor:pointer">
+  <img src="image/4.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-blue" style="margin-bottom:8px;display:inline-flex">Careers</span>
+    <div class="img-card-title">Engineering Jobs Fair 2026</div>
+    <p class="img-card-sub" style="margin-top:6px">50+ companies, 300+ vacancies at Kurdistan Engineering Jobs Fair.</p>
+    <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="event.stopPropagation();showNews(4)">Read More →</button>
+  </div>
+</div><div class="img-card" onclick="showNews(5)" style="cursor:pointer">
+  <img src="image/2.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-green" style="margin-bottom:8px;display:inline-flex">Education</span>
+    <div class="img-card-title">ACI 318-19 Training Course</div>
+    <p class="img-card-sub" style="margin-top:6px">5-day intensive on ACI 318-19 with certificate. Covers all structural concrete design.</p>
+    <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="event.stopPropagation();showNews(5)">Read More →</button>
+  </div>
+</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="detailModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(4px)" onclick="if(event.target===this)closeModal()">
+  <div style="background:var(--card);border:1px solid var(--brd);border-radius:16px;width:92%;max-width:700px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.6)">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;background:var(--bg3);border-radius:16px 16px 0 0;flex-shrink:0">
+      <div id="modalTitle" style="font-weight:700;color:var(--txt);font-size:1.05rem"></div>
+      <button onclick="closeModal()" style="background:var(--bg);border:1px solid var(--brd);color:var(--txt2);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:14px">✕ Close</button>
+    </div>
+    <div id="modalBody" style="flex:1;overflow-y:auto;padding:24px;color:var(--txt2);line-height:1.8;font-size:14px"></div>
+  </div>
+</div>
+<script>
+function openModal(title, body) {
+  document.getElementById("modalTitle").innerHTML = title;
+  document.getElementById("modalBody").innerHTML = body;
+  var m = document.getElementById("detailModal");
+  m.style.display = "flex";
+}
+function closeModal() {
+  document.getElementById("detailModal").style.display = "none";
+}
+</script>
+<script>
+function toggleSB() {
+  var s = document.getElementById("sidebar");
+  var m = document.getElementById("mainWrap");
+  s.classList.toggle("closed");
+  if (m) m.classList.toggle("sb-closed");
+}
+</script>
+<script>
+var NEWS_DATA = [
+  { title: `Kurdistan Bridge Project Begins`, cat: `Infrastructure`, img: `image/1.jpg`, badge: `badge-blue`, short: `A $45M 4-lane cable-stay bridge connecting eastern districts of Sulaymaniyah.`, full: `<img src="image/1.jpg" style="width:100%;border-radius:10px;margin-bottom:16px;max-height:250px;object-fit:cover" onerror="this.style.display='none'"/>
+<p><strong style="color:var(--txt)">Project Overview:</strong> A major infrastructure project has begun construction on a 4-lane bridge connecting the eastern districts of Sulaymaniyah. The project, valued at <strong style="color:var(--acc)">$45 million USD</strong>, features a cable-stay design with a main span of 280 metres.</p>
+<p><strong style="color:var(--txt)">Key Details:</strong></p>
+<ul style="margin:8px 0 8px 20px;line-height:2">
+  <li>📍 Location: Eastern Sulaymaniyah, Kurdistan Region</li>
+  <li>💰 Budget: $45,000,000 USD</li>
+  <li>🏗️ Type: Cable-stay bridge, 4 lanes</li>
+  <li>📏 Main span: 280 metres</li>
+  <li>📅 Expected completion: Q4 2027</li>
+  <li>🏢 Contractor: KRG Ministry of Infrastructure</li>
+</ul>
+<p>The bridge will significantly reduce travel time between the city centre and eastern districts, improving connectivity for over 200,000 residents. Environmental impact assessments have been completed and construction is expected to provide 800+ local jobs.</p>` },
+  { title: `IBC 2021 Update Workshop`, cat: `Education`, img: `image/2.jpg`, badge: `badge-green`, short: `CPD-certified workshop on IBC 2021 — free for ENGINex Club members.`, full: `<img src="image/2.jpg" style="width:100%;border-radius:10px;margin-bottom:16px;max-height:250px;object-fit:cover" onerror="this.style.display='none'"/>
+<p><strong style="color:var(--txt)">Workshop Details:</strong> ENGINex Club is hosting a comprehensive 2-day workshop on the International Building Code 2021 updates. This CPD-certified event is <strong style="color:var(--acc3)">free for ENGINex Club members</strong>.</p>
+<ul style="margin:8px 0 8px 20px;line-height:2">
+  <li>📅 Date: June 15–16, 2026</li>
+  <li>📍 Location: ENGINex Training Centre, Sulaymaniyah</li>
+  <li>⏰ Time: 9:00 AM – 5:00 PM</li>
+  <li>🎓 CPD Points: 16 hours</li>
+  <li>👤 Instructor: Dr. Ahmed Al-Rashid, PE</li>
+</ul>
+<p><strong style="color:var(--txt)">Topics covered:</strong></p>
+<ul style="margin:8px 0 8px 20px;line-height:2">
+  <li>Occupancy classification changes in IBC 2021</li>
+  <li>Updated egress requirements (Chapter 10)</li>
+  <li>Structural load combinations (ASCE 7-22)</li>
+  <li>Fire protection system updates</li>
+  <li>Accessibility changes (ICC A117.1)</li>
+</ul>
+<p>Register via ENGINex Club portal or contact info@enginex.platform.</p>` },
+  { title: `Steel Prices Q2 2026`, cat: `Materials`, img: `image/20251118_011754.jpg`, badge: `badge-purple`, short: `Rebar prices stabilise: Ø16 at 1,850 IQD/kg in Sulaymaniyah market.`, full: `<p><strong style="color:var(--txt)">Market Update — Q2 2026:</strong> Construction steel prices have stabilised after significant fluctuations in Q1 2026, driven by improved supply chains from Turkish and Iranian sources.</p>
+<table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:13px">
+  <tr style="background:var(--bg3)"><th style="padding:10px;text-align:left;border:1px solid var(--brd)">Bar Diameter</th><th style="padding:10px;border:1px solid var(--brd)">Price (IQD/kg)</th><th style="padding:10px;border:1px solid var(--brd)">Change vs Q1</th></tr>
+  <tr><td style="padding:8px 10px;border:1px solid var(--brd)">Ø8mm</td><td style="padding:8px 10px;border:1px solid var(--brd);text-align:center">1,620</td><td style="padding:8px 10px;border:1px solid var(--brd);text-align:center;color:var(--acc3)">▼ -3%</td></tr>
+  <tr><td style="padding:8px 10px;border:1px solid var(--brd)">Ø12mm</td><td style="padding:8px 10px;border:1px solid var(--brd);text-align:center">1,720</td><td style="padding:8px 10px;border:1px solid var(--brd);text-align:center;color:var(--acc3)">▼ -2%</td></tr>
+  <tr><td style="padding:8px 10px;border:1px solid var(--brd)">Ø16mm</td><td style="padding:8px 10px;border:1px solid var(--brd);text-align:center">1,850</td><td style="padding:8px 10px;border:1px solid var(--brd);text-align:center;color:var(--acc3)">▼ -4%</td></tr>
+  <tr><td style="padding:8px 10px;border:1px solid var(--brd)">Ø20mm</td><td style="padding:8px 10px;border:1px solid var(--brd);text-align:center">1,970</td><td style="padding:8px 10px;border:1px solid var(--brd);text-align:center;color:var(--danger)">▲ +1%</td></tr>
+  <tr><td style="padding:8px 10px;border:1px solid var(--brd)">Ø25mm</td><td style="padding:8px 10px;border:1px solid var(--brd);text-align:center">2,150</td><td style="padding:8px 10px;border:1px solid var(--brd);text-align:center;color:var(--acc3)">▼ -2%</td></tr>
+</table>
+<p>Analysts predict prices will remain stable through Q3 2026 barring new trade disruptions. Portland cement prices also decreased by 500 IQD/bag to 18,000 IQD at Sulaymaniyah Cement Plant.</p>` },
+  { title: `New Residential Complex Opens`, cat: `Real Estate`, img: `image/3.jpg`, badge: `badge-yellow`, short: `TI Estate launches 200-unit complex in Sulaymaniyah expansion zone.`, full: `<img src="image/3.jpg" style="width:100%;border-radius:10px;margin-bottom:16px;max-height:250px;object-fit:cover" onerror="this.style.display='none'"/>
+<p><strong style="color:var(--txt)">Project Launch:</strong> TI Estate has officially launched the Azadi Heights residential complex, a 200-unit development in Sulaymaniyah's new expansion zone.</p>
+<ul style="margin:8px 0 8px 20px;line-height:2">
+  <li>🏠 Total units: 200 (80m² – 200m²)</li>
+  <li>📍 Location: New Sulaymaniyah Expansion Zone, Area B</li>
+  <li>💰 Starting price: $95,000 USD</li>
+  <li>🅿️ Underground parking: 220 spaces</li>
+  <li>🌿 Green spaces: 4,500 m² landscaped gardens</li>
+  <li>🏊 Amenities: Pool, gym, community centre</li>
+  <li>📅 Handover: March 2027</li>
+</ul>
+<p>All units feature modern finishes, smart home systems, and energy-efficient design. <strong style="color:var(--acc)">30% of units already sold</strong> in pre-launch phase. Contact TI Estate for viewing appointments.</p>` },
+  { title: `Engineering Jobs Fair 2026`, cat: `Careers`, img: `image/4.jpg`, badge: `badge-blue`, short: `50+ companies, 300+ vacancies at Kurdistan Engineering Jobs Fair.`, full: `<img src="image/4.jpg" style="width:100%;border-radius:10px;margin-bottom:16px;max-height:250px;object-fit:cover" onerror="this.style.display='none'"/>
+<p><strong style="color:var(--txt)">Event Details:</strong> The Annual Kurdistan Engineering Jobs Fair returns for its 8th year, bringing together the region's top construction and engineering employers.</p>
+<ul style="margin:8px 0 8px 20px;line-height:2">
+  <li>📅 Date: July 10–11, 2026</li>
+  <li>📍 Venue: Sulaymaniyah International Exhibition Centre</li>
+  <li>⏰ Time: 9:00 AM – 6:00 PM</li>
+  <li>🏢 Companies: 50+ exhibitors</li>
+  <li>💼 Vacancies: 300+ positions</li>
+  <li>🎟️ Entry: Free for all engineers</li>
+</ul>
+<p><strong style="color:var(--txt)">Disciplines covered:</strong> Civil, Structural, MEP, Architecture, Project Management, QA/QC, BIM, and Construction Site Management.</p>
+<p>Bring your CV, portfolio, and professional certifications. On-site interviews available with most exhibitors. ENGINex Club members get priority access from 8:00 AM.</p>` },
+  { title: `ACI 318-19 Training Course`, cat: `Education`, img: `image/2.jpg`, badge: `badge-green`, short: `5-day intensive on ACI 318-19 with certificate. Covers all structural concrete design.`, full: `<p><strong style="color:var(--txt)">Course Overview:</strong> A comprehensive 5-day intensive training on ACI 318-19 Building Code Requirements for Structural Concrete, with a certificate of completion from ENGINex Platform.</p>
+<ul style="margin:8px 0 8px 20px;line-height:2">
+  <li>📅 Duration: 5 days (40 hours total)</li>
+  <li>📍 Location: ENGINex Training Centre, Sulaymaniyah</li>
+  <li>💰 Fee: 150,000 IQD (ENGINex Club: Free)</li>
+  <li>🎓 Certificate: ENGINex Platform + CPD 40 hrs</li>
+  <li>👤 Max participants: 20</li>
+</ul>
+<p><strong style="color:var(--txt)">Topics:</strong></p>
+<ul style="margin:8px 0 8px 20px;line-height:2">
+  <li>Day 1: Flexural design of beams and slabs</li>
+  <li>Day 2: Shear and torsion design</li>
+  <li>Day 3: Column and wall design</li>
+  <li>Day 4: Foundation and footings</li>
+  <li>Day 5: Seismic detailing + exam</li>
+</ul>` },
+];
+
+function showNews(i) {
+  var d = NEWS_DATA[i];
+  openModal(d.cat + ' — ' + d.title, d.full);
+}
+</script>
+</body></html>

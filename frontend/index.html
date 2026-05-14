@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.setAttribute("data-theme",localStorage.getItem("ti-theme")||"dark");</script><!-- anti-flash -->
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ENGINex AI Plans</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+<link rel="stylesheet" href="./ti.css"/>
+<script src="./ti.js" defer></script>
+<style>
+/* ── Layout ── */
+html, body { height: 100%; margin: 0; overflow: hidden; }
+.page-wrap  { display: flex; height: 100vh; overflow: hidden; }
+.main-wrap  { flex: 1; margin-left: 240px; display: flex; flex-direction: column; height: 100vh; overflow: hidden; transition: margin-left .3s; }
+.main-wrap.sb-closed { margin-left: 62px; }
+.sidebar.closed ~ .main-wrap { margin-left: 62px; }
+
+/* ── Chat area ── */
+.chat-wrap    { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
+.chat-msgs    { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.chat-bottom  { flex-shrink: 0; background: var(--tb-bg); border-top: 1px solid var(--brd); padding: 14px 20px; }
+
+/* ── Welcome screen ── */
+.welcome      { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; text-align: center; padding: 30px 20px; min-height: 0; }
+.welcome-logo { width: 90px; height: 90px; border-radius: 22px; object-fit: cover; margin-bottom: 18px; box-shadow: 0 0 40px var(--glow); border: 2px solid var(--acc); }
+.welcome h1   { font-size: 1.8rem; font-weight: 800; color: var(--txt); margin: 0 0 8px; }
+.welcome p    { color: var(--txt2); max-width: 440px; line-height: 1.6; margin: 0 0 22px; }
+.welcome-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 600px; }
+
+/* ── Messages ── */
+.msg          { display: flex; gap: 10px; animation: fadeUp .25s ease; }
+.msg.user     { flex-direction: row-reverse; }
+.msg-av       { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; object-fit: cover; border: 2px solid var(--acc); }
+.msg-av-user  { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg,#1d4ed8,#2563eb); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.msg-bubble   { max-width: 72%; padding: 11px 15px; border-radius: 16px; font-size: 14px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+.msg.bot  .msg-bubble { background: var(--card); border: 1px solid var(--brd); color: var(--txt); border-radius: 4px 16px 16px 16px; }
+.msg.user .msg-bubble { background: linear-gradient(135deg,#2563eb,var(--acc)); color: #fff; border-radius: 16px 4px 16px 16px; }
+
+/* ── Plan grid ── */
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(190px,1fr)); gap: 10px; margin-top: 10px; }
+.plan-card { background: var(--card2); border: 1px solid var(--brd); border-radius: 10px; overflow: hidden; cursor: default; transition: all .2s; }
+.plan-card:hover { border-color: var(--acc); }
+.plan-card img { width: 100%; height: 130px; object-fit: cover; display: block; background: var(--bg3); }
+.plan-card-body { padding: 10px; }
+.plan-card-title { font-weight: 700; color: var(--txt); font-size: .88rem; }
+.plan-card-sub   { font-size: .75rem; color: var(--txt2); margin-top: 2px; }
+
+/* ── Input bar ── */
+.input-bar { display: flex; align-items: center; background: var(--inp); border: 1px solid var(--brd); border-radius: 26px; padding: 8px 8px 8px 18px; gap: 8px; max-width: 820px; margin: 0 auto; transition: border-color .18s; }
+.input-bar:focus-within { border-color: var(--acc); box-shadow: 0 0 0 3px var(--glow); }
+.input-bar input { flex: 1; background: transparent; border: none; color: var(--txt); font-size: 15px; outline: none; font-family: inherit; }
+.input-bar input::placeholder { color: var(--txt3); }
+.send-btn { background: linear-gradient(135deg,var(--acc),var(--acc2)); border: none; color: #fff; border-radius: 20px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; flex-shrink: 0; transition: opacity .18s; }
+.send-btn:hover { opacity: .85; }
+.send-btn:disabled { opacity: .4; cursor: not-allowed; }
+.bot-chips { display: flex; flex-wrap: wrap; gap: 7px; max-width: 820px; margin: 10px auto 0; }
+
+/* ── Typing ── */
+.typing-dots { display: flex; gap: 5px; padding: 4px 0; }
+.tdot { width: 8px; height: 8px; background: var(--txt3); border-radius: 50%; animation: bounce 1.2s infinite; }
+.tdot:nth-child(2){animation-delay:.18s}.tdot:nth-child(3){animation-delay:.36s}
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+@keyframes bounce { 0%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-7px)} }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- ══ SIDEBAR ══ -->
+  <div class="sidebar" id="sidebar">
+    <div class="sb-logo-area">
+      <img src="./logo.png" class="sb-logo-img" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="sb-logo-name">ENGINex</span>
+    </div>
+    <div class="sb-nav">
+      <a href="./index.html" class="sb-btn active"><i class="bi bi-house-fill"></i><span>Home</span></a>
+      <a href="./page/boq_ai/boq.html" class="sb-btn"><i class="bi bi-calculator-fill"></i><span>BOQ AI</span></a>
+      <a href="./page/field_team/field.html" class="sb-btn"><i class="bi bi-people-fill"></i><span>Field Team</span></a>
+      <a href="./page/job/job.html" class="sb-btn"><i class="bi bi-briefcase-fill"></i><span>Job Center</span></a>
+      <a href="./page/library/index.html" class="sb-btn"><i class="bi bi-book-half"></i><span>Library</span></a>
+      <a href="./page/news/news.html" class="sb-btn"><i class="bi bi-megaphone-fill"></i><span>News</span></a>
+      <a href="./page/estate/estate.html" class="sb-btn"><i class="bi bi-buildings-fill"></i><span>Estate</span></a>
+      <a href="./page/album/index.html" class="sb-btn"><i class="bi bi-mortarboard-fill"></i><span>Courses</span></a>
+      <a href="./page/club/club.html" class="sb-btn"><i class="bi bi-award-fill"></i><span>ENGINex Club</span></a>
+      <a href="./page/materials/mat.html" class="sb-btn"><i class="bi bi-bricks"></i><span>Materials</span></a>
+      <a href="./page/calculator/calc.html" class="sb-btn"><i class="bi bi-calculator"></i><span>Calculator</span></a>
+      <a href="./page/contact/contact.html" class="sb-btn"><i class="bi bi-envelope-fill"></i><span>Contact</span></a>
+      <a href="./page/profile/profile.html" class="sb-btn"><i class="bi bi-person-circle"></i><span>My Profile</span></a>
+    </div>
+    <div class="sb-footer">
+      <button class="sb-theme-btn" onclick="TI_toggleTheme()">
+        <i class="bi bi-moon-fill"></i><span> Dark Mode</span>
+      </button>
+      <div class="sb-footer-txt">ENGINex Platform</div>
+    </div>
+  </div>
+
+  <!-- ══ MAIN ══ -->
+  <div class="main-wrap" id="mainWrap">
+
+    <!-- Topbar -->
+    <div class="topbar" id="topbar">
+      <button class="tog-btn" onclick="toggleSB()"><i class="bi bi-list"></i></button>
+      <img src="./logo.png" class="tb-logo" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="tb-title">ENGINex AI Plans</span>
+      <span class="tb-badge">AI Powered</span>
+      <div class="tb-right">
+        <button class="tb-btn" onclick="clearChat()"><i class="bi bi-plus-lg"></i> New Chat</button>
+        <button class="tb-theme-btn" id="topbarThemeBtn" onclick="TI_toggleTheme()">
+          <i class="bi bi-moon-fill" id="topbarThemeIcon"></i>
+          <span id="topbarThemeLabel"> Dark Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Chat area -->
+    <div class="chat-wrap">
+
+      <!-- Messages -->
+      <div class="chat-msgs" id="chatMsgs">
+        <!-- Welcome screen -->
+        <div class="welcome" id="welcomeScreen">
+          <img src="./logo.png" class="welcome-logo" alt="ENGINex" onerror="this.style.display='none'"/>
+          <h1>ENGINex AI Plans</h1>
+          <p>Search house plans by size, compare designs, ask civil engineering questions — BOQ, IBC 2021, foundations, piles, concrete &amp; more.</p>
+          <div class="welcome-chips">
+            <span class="chip" onclick="useChip(this)">Show me 180m² plans</span>
+            <span class="chip" onclick="useChip(this)">Plans 150–200m²</span>
+            <span class="chip" onclick="useChip(this)">Recommend for family of 4</span>
+            <span class="chip" onclick="useChip(this)">Foundation BOQ calculation</span>
+            <span class="chip" onclick="useChip(this)">Steel rebar weight Ø16mm</span>
+            <span class="chip" onclick="useChip(this)">IBC 2021 occupancy groups</span>
+            <span class="chip" onclick="useChip(this)">Pile types explained</span>
+            <span class="chip" onclick="useChip(this)">List all house plan sizes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="chat-bottom">
+        <div class="input-bar">
+          <input id="inp" type="text"
+            placeholder="Ask about house plans, BOQ calculations, civil engineering, IBC 2021..."
+            onkeydown="if(event.key==='Enter')send()"/>
+          <button class="send-btn" id="sendBtn" onclick="send()">
+            <i class="bi bi-send-fill"></i>
+          </button>
+        </div>
+        <div class="bot-chips">
+          <span class="chip" onclick="useChip(this)">250m² plans</span>
+          <span class="chip" onclick="useChip(this)">Block wall calculation</span>
+          <span class="chip" onclick="useChip(this)">CBR pavement design</span>
+          <span class="chip" onclick="useChip(this)">Concrete carbonation</span>
+          <span class="chip" onclick="useChip(this)">Negative skin friction</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── Sidebar toggle ── */
+function toggleSB() {
+  var s = document.getElementById('sidebar');
+  var m = document.getElementById('mainWrap');
+  s.classList.toggle('closed');
+  m.classList.toggle('sb-closed');
+}
+
+/* ── Chat logic ── */
+const API = 'http://localhost:5000';
+let started = false;
+let msgs = [];
+
+const BOOKS_SYSTEM = `You are ENGINex AI Plans — an expert AI assistant for house plans and civil engineering. You have deep knowledge of:
+
+HOUSE PLANS DATABASE (from backend):
+- Respond to questions about house plans, sizes, layouts, and recommendations using the /api/chat endpoint data.
+
+ENGINEERING BOOKS KNOWLEDGE:
+1. BOQ Engineering Booklet (Iraqi/Kurdish Standards):
+   Earthwork: Excavation Volume = L×W×D (m³). Foundation Volume = L×W×T (m³). Column Volume = L×W×H×Count (m³). Slab Volume = (L×W - Openings)×T (m³). Lean concrete = L×W (m²).
+   Steel: Weight(kg) = Length(m) × unit weight. Ø8=0.395, Ø10=0.617, Ø12=0.888, Ø16=1.578, Ø20=2.466, Ø25=3.854 kg/m.
+   Finishing: Block wall = L×H - Openings (m²). Plaster = Perimeter×H - Openings (m²). Tile = area m². Blocks = Area ÷ 0.08 m² each.
+
+2. 200 Q&A on Practical Civil Engineering (Vincent Chu):
+   Bridges: prestressing (one-end vs both-end jacking), parabolic tendons, expansion joints, scour protection.
+   Concrete: water-cement ratio (0.40–0.60), carbonation, alkali-silica reaction (ASR), minimum reinforcement.
+   Drainage: Manning's equation Q=(1/n)×A×R^(2/3)×S^(1/2), self-cleansing velocity 0.75–1.0 m/s.
+   Earthworks: compaction (Standard Proctor 594 kJ/m³, Modified 2700 kJ/m³), CBR, cut and fill.
+   Piles: end-bearing vs friction piles, negative skin friction (downdrag), pile group efficiency (0.6–0.8 clay), pile load testing (PDA, Osterberg).
+   Roadworks: flexible (asphalt) vs rigid (concrete) pavement, rutting causes, CBR design.
+
+3. International Building Code 2021:
+   Occupancy groups: A (assembly), B (business), E (educational), F (factory), H (high-hazard), I (institutional), M (mercantile), R (residential), S (storage), U (utility).
+   Construction types I-A (3hr) through V-B (0hr fire rating).
+   Egress: travel distance 200–400ft, door min 32" clear, stair riser 4–7", tread min 11".
+   Loads: Residential 40 psf, Office 50 psf, Assembly 100 psf. ASCE 7 wind/seismic.
+   Concrete (ACI 318-19): cover 3/4" interior to 3" exposed. Steel (AISC 360): A36 Fy=36ksi, A992 Fy=50ksi.
+
+Answer house plan questions and civil engineering questions with confidence and accuracy.`;
+
+function useChip(el) {
+  var inp = document.getElementById('inp');
+  inp.value = el.textContent;
+  send();
+}
+
+function clearChat() {
+  started = false;
+  msgs = [];
+  var c = document.getElementById('chatMsgs');
+  c.innerHTML =
+    '<div class="welcome" id="welcomeScreen">' +
+    '<img src="./logo.png" class="welcome-logo" alt="ENGINex" onerror="this.style.display=\'none\'"/>' +
+    '<h1>ENGINex AI Plans</h1>' +
+    '<p>Search house plans, calculate BOQ quantities, or ask civil engineering questions.</p>' +
+    '<div class="welcome-chips">' +
+    '<span class="chip" onclick="useChip(this)">Show me 180m² plans</span>' +
+    '<span class="chip" onclick="useChip(this)">Plans 150–200m²</span>' +
+    '<span class="chip" onclick="useChip(this)">Recommend for family of 4</span>' +
+    '<span class="chip" onclick="useChip(this)">List all sizes</span>' +
+    '</div></div>';
+}
+
+async function send() {
+  var inp  = document.getElementById('inp');
+  var text = inp.value.trim();
+  if (!text) return;
+
+  // Hide welcome
+  var ws = document.getElementById('welcomeScreen');
+  if (ws) ws.remove();
+  started = true;
+
+  inp.value = '';
+  document.getElementById('sendBtn').disabled = true;
+
+  addMsg('user', text);
+  var tid = addTyping();
+
+  try {
+    var res  = await fetch(API + '/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({message: text, messages: msgs.slice(-20), system: BOOKS_SYSTEM})
+    });
+    var data = await res.json();
+    rmEl(tid);
+    if (data.success) {
+      addBotMsg(data.message, data.plans || []);
+    } else {
+      addMsg('bot', '⚠️ ' + (data.message || 'Error from server'));
+    }
+  } catch(e) {
+    rmEl(tid);
+    addMsg('bot', '❌ Cannot connect to server on port 5000.\nMake sure the backend is running:\n  cd backend\n  python app.py');
+  }
+
+  document.getElementById('sendBtn').disabled = false;
+  inp.focus();
+}
+
+function addMsg(role, text) {
+  var c = document.getElementById('chatMsgs');
+  var d = document.createElement('div');
+  d.className = 'msg ' + role;
+  if (role === 'user') {
+    msgs.push({role:'user', content: text});
+    d.innerHTML =
+      '<div class="msg-bubble">' + esc(text) + '</div>' +
+      '<div class="msg-av-user">👤</div>';
+  } else {
+    d.innerHTML =
+      '<img src="./logo.png" class="msg-av" alt="ENGINex" onerror="this.style.display=\'none\'"/>' +
+      '<div class="msg-bubble">' + fmt(text) + '</div>';
+  }
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+}
+
+function addBotMsg(text, plans) {
+  msgs.push({role:'assistant', content: text});
+  var c = document.getElementById('chatMsgs');
+  var d = document.createElement('div');
+  d.className = 'msg bot';
+
+  var pg = '';
+  if (plans && plans.length) {
+    pg = '<div class="plan-grid">' +
+      plans.map(function(p) {
+        var img = p.image_data
+          ? '<img src="' + p.image_data + '" alt="' + p.size + 'm²"/>'
+          : '<div style="height:130px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:2rem">🏠</div>';
+        return '<div class="plan-card">' + img +
+          '<div class="plan-card-body">' +
+          '<div class="plan-card-title">' + p.size + 'm²</div>' +
+          '<div class="plan-card-sub">' + (p.description || 'House Plan') + '</div>' +
+          '</div></div>';
+      }).join('') +
+      '</div>';
+  }
+
+  d.innerHTML =
+    '<img src="./logo.png" class="msg-av" alt="ENGINex" onerror="this.style.display=\'none\'"/>' +
+    '<div style="flex:1;min-width:0">' +
+    '<div class="msg-bubble" style="max-width:100%">' + fmt(text) + '</div>' +
+    pg +
+    '</div>';
+
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+}
+
+function addTyping() {
+  var id = 'typ' + Date.now();
+  var c  = document.getElementById('chatMsgs');
+  var d  = document.createElement('div');
+  d.className = 'msg bot';
+  d.id = id;
+  d.innerHTML =
+    '<img src="./logo.png" class="msg-av" alt="ENGINex" onerror="this.style.display=\'none\'"/>' +
+    '<div class="msg-bubble">' +
+    '<div class="typing-dots">' +
+    '<div class="tdot"></div><div class="tdot"></div><div class="tdot"></div>' +
+    '</div></div>';
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+  return id;
+}
+
+function rmEl(id) {
+  var el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+function esc(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function fmt(t) {
+  return esc(t)
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/`(.*?)`/g,'<code style="background:var(--inp);padding:1px 5px;border-radius:4px;font-family:monospace;font-size:.85em">$1</code>');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+/* ══════════════════════════════════════════════════════════
+   TI PLATFORM — MASTER THEME v4 (fixes ALL pages)
+   Uses body.dark / body.light — works everywhere
+══════════════════════════════════════════════════════════ */
+
+/* ── DARK (default) ─────────────────────────────────────── */
+body, body.dark {
+  --bg:         #111827;
+  --bg2:        #1f2937;
+  --bg3:        #243044;
+  --card:       #1e293b;
+  --card2:      #243348;
+  --inp:        #0f172a;
+  --brd:        #2d3f58;
+  --brd2:       #374f6e;
+  --txt:        #e2e8f0;
+  --txt2:       #8fa8c4;
+  --txt3:       #4a6080;
+  --acc:        #3b82f6;
+  --acc2:       #6366f1;
+  --acc3:       #10b981;
+  --glow:       rgba(59,130,246,0.2);
+  --shd:        0 4px 20px rgba(0,0,0,0.5);
+  --shd2:       0 2px 8px rgba(0,0,0,0.3);
+  --nav:        #0f172a;
+  --hero-txt:   #ffffff;
+  background-color: var(--bg) !important;
+  color: var(--txt) !important;
+}
+
+/* ── LIGHT ──────────────────────────────────────────────── */
+body.light {
+  --bg:         #f1f5f9;
+  --bg2:        #ffffff;
+  --bg3:        #e2eaf5;
+  --card:       #ffffff;
+  --card2:      #f8fafc;
+  --inp:        #e8eef8;
+  --brd:        #cbd5e1;
+  --brd2:       #94a3b8;
+  --txt:        #0f172a;
+  --txt2:       #475569;
+  --txt3:       #94a3b8;
+  --acc:        #2563eb;
+  --acc2:       #4f46e5;
+  --acc3:       #059669;
+  --glow:       rgba(37,99,235,0.15);
+  --shd:        0 4px 20px rgba(100,130,180,0.15);
+  --shd2:       0 2px 8px rgba(100,130,180,0.1);
+  --nav:        #ffffff;
+  --hero-txt:   #ffffff;
+  background-color: var(--bg) !important;
+  color: var(--txt) !important;
+}
+
+/* ── TRANSITIONS ────────────────────────────────────────── */
+*, *::before, *::after {
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s !important;
+}
+
+/* ── SCROLLBAR ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--brd); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--acc); }
+
+/* ══════════════════════════════════════════════════════════
+   NAVBAR / HEADER (covers Bootstrap .navbar + custom nav)
+══════════════════════════════════════════════════════════ */
+.navbar,
+nav.navbar,
+nav[class*="navbar"],
+.navbar-expand-lg {
+  background-color: var(--nav) !important;
+  border-bottom: 1px solid var(--brd) !important;
+  box-shadow: var(--shd2) !important;
+}
+.navbar-brand, .navbar-brand *,
+.nav-link,
+nav .logo, nav .logo *,
+.navbar-brand span {
+  color: var(--txt) !important;
+}
+.nav-link:hover { color: var(--acc) !important; }
+.nav-link.active { color: var(--acc) !important; }
+.navbar-toggler { border-color: var(--brd) !important; }
+.navbar-toggler-icon { filter: var(--txt) == '#0f172a' ? invert(1) : none; }
+
+/* Custom navbars that don't use Bootstrap */
+nav { background-color: var(--nav) !important; border-bottom: 1px solid var(--brd) !important; }
+nav a { color: var(--txt) !important; }
+nav a:hover { color: var(--acc) !important; }
+.logo { color: var(--acc) !important; }
+.nav-links a { color: var(--txt) !important; }
+
+/* ══════════════════════════════════════════════════════════
+   CARDS
+══════════════════════════════════════════════════════════ */
+.card,
+.news-card,
+.club-card,
+.property-card,
+.testimonial-card,
+.event-card,
+.sidebar-widget,
+.job-card,
+.category-card,
+.plan-card,
+.form-panel,
+.stat-box, .stat-card {
+  background-color: var(--card) !important;
+  border-color: var(--brd) !important;
+  color: var(--txt) !important;
+  box-shadow: var(--shd2);
+}
+.card:hover, .news-card:hover, .club-card:hover, .property-card:hover {
+  border-color: var(--acc) !important;
+  box-shadow: var(--shd) !important;
+}
+
+/* Card text */
+.card-title, h1, h2, h3, h4, h5, h6,
+.club-title, .property-title, .news-card-title,
+.section-title { color: var(--txt) !important; }
+
+.card-text, .club-description, .testimonial-text,
+.property-location, .property-features,
+.news-card-text, .news-meta,
+.text-muted, small, .stat-label,
+.author-info small { color: var(--txt2) !important; }
+
+/* Section backgrounds */
+section, footer, .footer,
+.bg-light, [class*="bg-secondary"],
+.sidebar-widget, .py-5 section {
+  background-color: var(--bg2) !important;
+  color: var(--txt) !important;
+}
+body > section:nth-child(odd),
+.hero-section { /* don't override hero */ }
+
+/* ══════════════════════════════════════════════════════════
+   FORMS & INPUTS
+══════════════════════════════════════════════════════════ */
+input, textarea, select, .form-control {
+  background-color: var(--inp) !important;
+  border: 1px solid var(--brd) !important;
+  color: var(--txt) !important;
+  border-radius: 8px;
+}
+input:focus, textarea:focus, select:focus, .form-control:focus {
+  border-color: var(--acc) !important;
+  box-shadow: 0 0 0 3px var(--glow) !important;
+  outline: none !important;
+}
+input::placeholder, textarea::placeholder { color: var(--txt3) !important; }
+select option { background-color: var(--card); color: var(--txt); }
+
+/* ══════════════════════════════════════════════════════════
+   BUTTONS (preserve colored buttons)
+══════════════════════════════════════════════════════════ */
+.btn-primary, button.btn-primary, a.btn-primary {
+  background-color: var(--acc) !important;
+  border-color: var(--acc) !important;
+  color: #fff !important;
+}
+.btn-outline-primary { border-color: var(--acc) !important; color: var(--acc) !important; }
+body.light .btn-outline-secondary { border-color: var(--brd2) !important; color: var(--txt2) !important; }
+
+/* ══════════════════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════════════════ */
+footer, .footer {
+  background-color: var(--nav) !important;
+  border-top: 1px solid var(--brd) !important;
+  color: var(--txt2) !important;
+}
+footer *, .footer * { color: var(--txt2) !important; }
+footer a, .footer a { color: var(--acc) !important; }
+footer h5, .footer h5, footer h4 { color: var(--txt) !important; }
+
+/* ══════════════════════════════════════════════════════════
+   HR, BORDERS
+══════════════════════════════════════════════════════════ */
+hr { border-color: var(--brd) !important; }
+.trending-item { border-bottom-color: var(--brd) !important; }
+.club-stats { border-top-color: var(--brd) !important; }
+
+/* ══════════════════════════════════════════════════════════
+   HOME PAGE SPECIFIC
+══════════════════════════════════════════════════════════ */
+.sidebar {
+  background-color: var(--nav) !important;
+  border-right: 1px solid var(--brd) !important;
+}
+.sidebar::before { background: var(--bg) !important; }
+.sidebar button { color: var(--txt2) !important; }
+.sidebar button:hover { background-color: var(--bg3) !important; color: var(--txt) !important; }
+.sidebar button.active,
+.sidebar button[class*="active"] { background-color: var(--acc) !important; color: #fff !important; }
+.sidebar-footer { border-top-color: var(--brd) !important; color: var(--txt3) !important; }
+
+.chat-area { background-color: var(--bg2) !important; }
+.topbar {
+  background-color: var(--nav) !important;
+  border-bottom: 1px solid var(--brd) !important;
+  color: var(--txt) !important;
+}
+.topbar .title-bold { color: var(--txt) !important; }
+.logo-text { color: var(--txt2) !important; }
+.toggle-sidebar-btn {
+  background: var(--card) !important;
+  color: var(--txt) !important;
+  border: 1px solid var(--brd) !important;
+}
+
+/* Chat bubbles */
+.message.bot .bubble {
+  background-color: var(--card) !important;
+  color: var(--txt) !important;
+  border: 1px solid var(--brd) !important;
+}
+.message.user .bubble { background-color: #2563eb !important; color: #fff !important; }
+.plan-card { background: var(--card) !important; border-color: var(--brd) !important; }
+.plan-card * { color: var(--txt) !important; }
+#assistantHint { color: var(--txt2) !important; }
+
+/* Input area */
+.input-area { background: var(--nav) !important; }
+.input-area input {
+  background: var(--inp) !important;
+  color: var(--txt) !important;
+  border: 1px solid var(--brd) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   FIELD TEAM PAGE (sidebar layout)
+══════════════════════════════════════════════════════════ */
+.main { background-color: var(--bg) !important; }
+.content { background-color: var(--bg) !important; }
+.tab-btn {
+  background-color: var(--card) !important;
+  border-color: var(--brd) !important;
+  color: var(--txt2) !important;
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--acc), var(--acc2)) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+.tab-btn:hover:not(.active) { background-color: var(--bg3) !important; color: var(--txt) !important; }
+
+.form-label { color: var(--txt2) !important; }
+.form-group label { color: var(--txt2) !important; }
+.badge-active   { background: rgba(16,185,129,0.15) !important; color: #34d399 !important; }
+.badge-pending  { background: rgba(251,191,36,0.15) !important; color: #fbbf24 !important; }
+.badge-completed { background: rgba(59,130,246,0.15) !important; color: #60a5fa !important; }
+.badge-in-progress { background: rgba(139,92,246,0.15) !important; color: #c084fc !important; }
+.card-title { color: var(--txt) !important; }
+
+/* ══════════════════════════════════════════════════════════
+   BOQ / SMART PLANEX CHAT
+══════════════════════════════════════════════════════════ */
+.chat-body { background-color: var(--bg) !important; }
+.welcome-chat { background-color: var(--bg) !important; color: var(--txt) !important; }
+.welcome-chat h2 { color: var(--txt) !important; }
+.welcome-chat p { color: var(--txt2) !important; }
+.chip {
+  background-color: var(--card) !important;
+  border-color: var(--brd) !important;
+  color: var(--txt2) !important;
+}
+.chip:hover { background-color: var(--acc) !important; color: #fff !important; border-color: var(--acc) !important; }
+.msg-bot-bubble {
+  background-color: var(--card) !important;
+  border-color: var(--brd) !important;
+  color: var(--txt) !important;
+}
+.input-area-wrap {
+  background-color: var(--nav) !important;
+  border-top: 1px solid var(--brd) !important;
+}
+.input-box {
+  background-color: var(--inp) !important;
+  border-color: var(--brd) !important;
+}
+.input-box input { background: transparent !important; color: var(--txt) !important; border: none !important; }
+
+/* Smart Planex book modal */
+#bookModal .modal-box, .modal-box {
+  background-color: var(--card) !important;
+  border-color: var(--brd) !important;
+  color: var(--txt) !important;
+}
+#bookModal .modal-body, .modal-body {
+  color: var(--txt2) !important;
+  background-color: var(--card) !important;
+}
+#bookModal .modal-header, .modal-header {
+  background-color: var(--card2) !important;
+  border-bottom-color: var(--brd) !important;
+}
+#bookModal h3, .modal-body h3 { color: var(--txt) !important; }
+#bookModal h4, .modal-body h4 { color: var(--acc) !important; }
+#bookModal table, .modal-body table { color: var(--txt) !important; }
+#bookModal td, #bookModal th,
+.modal-body td, .modal-body th { border-color: var(--brd) !important; color: var(--txt2) !important; }
+#bookModal tr:nth-child(odd), .modal-body tr:nth-child(odd) { background: var(--card2) !important; }
+
+/* ══════════════════════════════════════════════════════════
+   LIGHT MODE SPECIFIC FIXES (colors that look bad in light)
+══════════════════════════════════════════════════════════ */
+body.light .hero-section { /* keep hero colors */ }
+body.light .navbar-brand { color: var(--acc) !important; }
+body.light .sidebar button { color: var(--txt2) !important; }
+body.light .sidebar button:hover { background-color: var(--bg3) !important; }
+body.light .tab-btn { color: var(--txt2) !important; }
+body.light .news-card, body.light .card { box-shadow: var(--shd2) !important; }
+body.light footer { color: var(--txt2) !important; }
+body.light footer p { color: var(--txt2) !important; }
+
+/* Fix for light mode where text was invisible on light bg */
+body.light .stat-number { color: var(--acc) !important; }
+body.light .section-title { color: var(--txt) !important; }
+body.light .author-info h6 { color: var(--txt) !important; }
+body.light .event-card { background-color: var(--card) !important; border-left-color: var(--acc) !important; }
+body.light .social-links a { background-color: var(--bg3) !important; color: var(--txt) !important; }
+body.light .read-more { color: var(--acc) !important; }
+body.light .sidebar-widget { box-shadow: var(--shd2) !important; }
+
+/* Light mode: hero text stays white (on coloured background) */
+body.light .hero-section h1,
+body.light .hero-section p,
+body.light .hero h1,
+body.light .hero p { color: #fff !important; }
+
+/* Light mode: property/job cards */
+body.light .property-card, body.light .job-card { box-shadow: 0 2px 12px rgba(0,0,0,0.08) !important; }
+body.light .property-price { color: var(--acc) !important; }

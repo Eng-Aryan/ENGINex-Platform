@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head>
+<script>document.documentElement.setAttribute("data-theme",localStorage.getItem("ti-theme")||"dark");</script><!-- anti-flash -->
+
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Job Center — ENGINex</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+<link rel="stylesheet" href="../../ti.css"/>
+<script src="../../ti.js" defer></script>
+</head><body>
+<div class="page-wrap">
+  <div class="sidebar" id="sidebar">
+    <div class="sb-logo-area">
+      <img src="../../logo.png" class="sb-logo-img" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="sb-logo-name">ENGINex</span>
+    </div>
+    <div class="sb-nav">
+      <a href="../../index.html" class="sb-btn"><i class="bi bi-house-fill"></i><span>Home</span></a>
+      <a href="../../page/boq_ai/boq.html" class="sb-btn"><i class="bi bi-calculator-fill"></i><span>BOQ AI</span></a>
+      <a href="../../page/field_team/field.html" class="sb-btn"><i class="bi bi-people-fill"></i><span>Field Team</span></a>
+            <a href="../../page/job/job.html" class="sb-btn active"><i class="bi bi-briefcase-fill"></i><span>Job Center</span></a>
+      <a href="../../page/library/index.html" class="sb-btn"><i class="bi bi-book-half"></i><span>Library</span></a>
+      <a href="../../page/news/news.html" class="sb-btn"><i class="bi bi-megaphone-fill"></i><span>News</span></a>
+      <a href="../../page/estate/estate.html" class="sb-btn"><i class="bi bi-buildings-fill"></i><span>Estate</span></a>
+      <a href="../../page/album/index.html" class="sb-btn"><i class="bi bi-mortarboard-fill"></i><span>Courses</span></a>
+      <a href="../../page/club/club.html" class="sb-btn"><i class="bi bi-award-fill"></i><span>ENGINex Club</span></a>
+      <a href="../../page/materials/mat.html" class="sb-btn"><i class="bi bi-bricks"></i><span>Materials</span></a>
+      <a href="../../page/calculator/calc.html" class="sb-btn"><i class="bi bi-calculator"></i><span>Calculator</span></a>
+      <a href="../../page/contact/contact.html" class="sb-btn"><i class="bi bi-envelope-fill"></i><span>Contact</span></a>
+      <a href="../../page/profile/profile.html" class="sb-btn"><i class="bi bi-person-circle"></i><span>My Profile</span></a>
+    </div>
+    <div class="sb-footer">
+      <button class="sb-theme-btn" onclick="TI_toggleTheme()"><i class="bi bi-moon-fill"></i><span> Dark Mode</span></button>
+      <div class="sb-footer-txt">TI Platform v5</div>
+    </div>
+  </div>
+  <div class="main-wrap" id="mainWrap">
+    <div class="topbar" id="topbar">
+    <button class="tog-btn" onclick="toggleSB()"><i class="bi bi-list"></i></button>
+    <img src="../../logo.png" class="tb-logo" alt="ENGINex" onerror="this.style.display='none'"/>
+    <span class="tb-title">Job Center</span><span class="tb-badge">Engineering Careers</span>
+    <div class="tb-right">
+      <button class="tb-theme-btn" id="topbarThemeBtn" onclick="TI_toggleTheme()">
+        <i class="bi bi-moon-fill" id="topbarThemeIcon"></i>
+        <span id="topbarThemeLabel"> Dark Mode</span>
+      </button>
+    </div>
+  </div>
+    <div class="content">
+<div class="hero" style="background:linear-gradient(135deg,#3b1f6e,#6d28d9)">
+  <h1>Find Your Engineering Career</h1><p>Civil, structural, MEP, and PM opportunities across Kurdistan and Iraq.</p>
+  <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+    <input id="jq" class="form-control" placeholder="Job title..." style="max-width:260px" oninput="fj()"/>
+    <input id="jl" class="form-control" placeholder="Location..." style="max-width:180px" oninput="fj()"/>
+  </div>
+</div>
+<div class="card" style="margin-bottom:1.5rem;border-left:3px solid var(--acc);padding:1rem 1.2rem">
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+    <div style="font-size:2rem">📖</div>
+    <div><div style="font-weight:700;color:var(--txt)">200 Q&A on Practical Civil Engineering Works</div>
+    <div style="font-size:.8rem;color:var(--txt2);margin-top:2px">By Vincent T. H. Chu — Essential for all civil engineering interviews</div></div>
+    <a href="../../index.html" class="btn btn-primary btn-sm" style="margin-left:auto;text-decoration:none"><i class="bi bi-robot"></i> Ask AI</a>
+  </div>
+</div>
+<div style="display:flex;gap:6px;margin-bottom:1.2rem;flex-wrap:wrap">
+  <button class="btn btn-primary btn-sm" onclick="fc(this,'all')">All Jobs</button>
+  <button class="btn btn-ghost btn-sm" onclick="fc(this,'structural')">Structural</button>
+  <button class="btn btn-ghost btn-sm" onclick="fc(this,'civil')">Civil</button>
+  <button class="btn btn-ghost btn-sm" onclick="fc(this,'site')">Site</button>
+  <button class="btn btn-ghost btn-sm" onclick="fc(this,'design')">Design</button>
+</div>
+<div class="card-grid" id="jg"><div class="card job-card" data-c="structural"><div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px"><div style="font-weight:700;color:var(--txt)">Senior Structural Engineer</div><span class="badge badge-blue" style="margin-left:8px">Structural</span></div><div style="font-size:.82rem;color:var(--acc);margin-bottom:4px">🏢 TI Construction Co.</div><div style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">📍 Sulaymaniyah · ⏰ Full-time</div><div style="font-size:.8rem;background:var(--bg3);border-radius:6px;padding:8px;color:var(--txt2);margin-bottom:10px">📋 5+ yrs, ETABS/SAP2000</div><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;color:var(--acc3)">$2,500–3,500/mo</div><button class="btn btn-primary btn-sm">Apply Now</button></div></div><div class="card job-card" data-c="civil"><div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px"><div style="font-weight:700;color:var(--txt)">Civil Engineer — Roads</div><span class="badge badge-green" style="margin-left:8px">Civil</span></div><div style="font-size:.82rem;color:var(--acc);margin-bottom:4px">🏢 Kurdistan Roads Authority</div><div style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">📍 Erbil · ⏰ Full-time</div><div style="font-size:.8rem;background:var(--bg3);border-radius:6px;padding:8px;color:var(--txt2);margin-bottom:10px">📋 3+ yrs road design</div><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;color:var(--acc3)">$1,800–2,500/mo</div><button class="btn btn-primary btn-sm">Apply Now</button></div></div><div class="card job-card" data-c="site"><div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px"><div style="font-weight:700;color:var(--txt)">Site Engineer</div><span class="badge badge-purple" style="margin-left:8px">Site</span></div><div style="font-size:.82rem;color:var(--acc);margin-bottom:4px">🏢 Al-Rashid Construction</div><div style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">📍 Kirkuk · ⏰ Full-time</div><div style="font-size:.8rem;background:var(--bg3);border-radius:6px;padding:8px;color:var(--txt2);margin-bottom:10px">📋 2+ yrs site management</div><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;color:var(--acc3)">$1,500–2,000/mo</div><button class="btn btn-primary btn-sm">Apply Now</button></div></div><div class="card job-card" data-c="design"><div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px"><div style="font-weight:700;color:var(--txt)">MEP Design Engineer</div><span class="badge badge-yellow" style="margin-left:8px">Design</span></div><div style="font-size:.82rem;color:var(--acc);margin-bottom:4px">🏢 TI Platform Solutions</div><div style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">📍 Sulaymaniyah · ⏰ Full-time</div><div style="font-size:.8rem;background:var(--bg3);border-radius:6px;padding:8px;color:var(--txt2);margin-bottom:10px">📋 AutoCAD MEP, Revit</div><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;color:var(--acc3)">$2,000–3,000/mo</div><button class="btn btn-primary btn-sm">Apply Now</button></div></div><div class="card job-card" data-c="site"><div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px"><div style="font-weight:700;color:var(--txt)">QC Inspector</div><span class="badge badge-blue" style="margin-left:8px">Site</span></div><div style="font-size:.82rem;color:var(--acc);margin-bottom:4px">🏢 Iraq Infrastructure LLC</div><div style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">📍 Baghdad · ⏰ Contract</div><div style="font-size:.8rem;background:var(--bg3);border-radius:6px;padding:8px;color:var(--txt2);margin-bottom:10px">📋 ACI standards, testing</div><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;color:var(--acc3)">$1,200–1,800/mo</div><button class="btn btn-primary btn-sm">Apply Now</button></div></div><div class="card job-card" data-c="civil"><div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px"><div style="font-weight:700;color:var(--txt)">Project Manager</div><span class="badge badge-green" style="margin-left:8px">Civil</span></div><div style="font-size:.82rem;color:var(--acc);margin-bottom:4px">🏢 TI Construction Co.</div><div style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">📍 Sulaymaniyah · ⏰ Full-time</div><div style="font-size:.8rem;background:var(--bg3);border-radius:6px;padding:8px;color:var(--txt2);margin-bottom:10px">📋 PMP, 10+ yrs PM</div><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;color:var(--acc3)">$3,500–5,000/mo</div><button class="btn btn-primary btn-sm">Apply Now</button></div></div><div class="card job-card" data-c="structural"><div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px"><div style="font-weight:700;color:var(--txt)">Foundation Engineer</div><span class="badge badge-purple" style="margin-left:8px">Structural</span></div><div style="font-size:.82rem;color:var(--acc);margin-bottom:4px">🏢 KRG Projects</div><div style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">📍 Erbil · ⏰ Full-time</div><div style="font-size:.8rem;background:var(--bg3);border-radius:6px;padding:8px;color:var(--txt2);margin-bottom:10px">📋 Geotechnical, pile design</div><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;color:var(--acc3)">$2,200–3,000/mo</div><button class="btn btn-primary btn-sm">Apply Now</button></div></div><div class="card job-card" data-c="design"><div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px"><div style="font-weight:700;color:var(--txt)">BIM Coordinator</div><span class="badge badge-yellow" style="margin-left:8px">Design</span></div><div style="font-size:.82rem;color:var(--acc);margin-bottom:4px">🏢 ModernBuild Kurdistan</div><div style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">📍 Sulaymaniyah · ⏰ Full-time</div><div style="font-size:.8rem;background:var(--bg3);border-radius:6px;padding:8px;color:var(--txt2);margin-bottom:10px">📋 Revit, Navisworks 2+ yrs</div><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;color:var(--acc3)">$1,800–2,500/mo</div><button class="btn btn-primary btn-sm">Apply Now</button></div></div></div></div>
+  </div>
+</div><script>
+function toggleSB(){var s=document.getElementById("sidebar"),m=document.getElementById("mainWrap");s.classList.toggle("closed");if(m)m.classList.toggle("sb-closed");}
+</script><script>
+function fc(b,c){document.querySelectorAll(".job-card").forEach(x=>x.style.display=(c==="all"||x.dataset.c===c)?"":"none");document.querySelectorAll("[onclick*=fc]").forEach(x=>x.className="btn btn-ghost btn-sm");b.className="btn btn-primary btn-sm";}
+function fj(){const q=document.getElementById("jq").value.toLowerCase(),l=document.getElementById("jl").value.toLowerCase();document.querySelectorAll(".job-card").forEach(c=>c.style.display=(c.textContent.toLowerCase().includes(q)&&c.textContent.toLowerCase().includes(l))?"":"none");}
+</script>
+</body></html>

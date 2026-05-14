@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.setAttribute("data-theme",localStorage.getItem("ti-theme")||"dark");</script><!-- anti-flash -->
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Construction Materials — ENGINex</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+<link rel="stylesheet" href="../../ti.css"/>
+<script src="../../ti.js" defer></script>
+
+<style>.main-wrap{flex:1;margin-left:240px;transition:margin-left .3s;min-height:100vh}.main-wrap.sb-closed{margin-left:62px}</style>
+</head><body>
+<div class="page-wrap"><div class="sidebar" id="sidebar">
+    <div class="sb-logo-area">
+      <img src="../../logo.png" class="sb-logo-img" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="sb-logo-name">ENGINex</span>
+    </div>
+    <div class="sb-nav">
+      <a href="../../index.html" class="sb-btn"><i class="bi bi-house-fill"></i><span>Home</span></a>
+      <a href="../../page/boq_ai/boq.html" class="sb-btn"><i class="bi bi-calculator-fill"></i><span>BOQ AI</span></a>
+      <a href="../../page/field_team/field.html" class="sb-btn"><i class="bi bi-people-fill"></i><span>Field Team</span></a>
+            <a href="../../page/job/job.html" class="sb-btn"><i class="bi bi-briefcase-fill"></i><span>Job Center</span></a>
+      <a href="../../page/library/index.html" class="sb-btn"><i class="bi bi-book-half"></i><span>Library</span></a>
+      <a href="../../page/news/news.html" class="sb-btn"><i class="bi bi-megaphone-fill"></i><span>News</span></a>
+      <a href="../../page/estate/estate.html" class="sb-btn"><i class="bi bi-buildings-fill"></i><span>Estate</span></a>
+      <a href="../../page/album/index.html" class="sb-btn"><i class="bi bi-mortarboard-fill"></i><span>Courses</span></a>
+      <a href="../../page/club/club.html" class="sb-btn"><i class="bi bi-award-fill"></i><span>ENGINex Club</span></a>
+      <a href="../../page/materials/mat.html" class="sb-btn active"><i class="bi bi-bricks"></i><span>Materials</span></a>
+      <a href="../../page/calculator/calc.html" class="sb-btn"><i class="bi bi-calculator"></i><span>Calculator</span></a>
+      <a href="../../page/contact/contact.html" class="sb-btn"><i class="bi bi-envelope-fill"></i><span>Contact</span></a>
+      <a href="../../page/profile/profile.html" class="sb-btn"><i class="bi bi-person-circle"></i><span>My Profile</span></a>
+    </div>
+    <div class="sb-footer">
+      <button class="sb-theme-btn" onclick="TI_toggleTheme()">
+        <i class="bi bi-moon-fill"></i><span> Dark Mode</span>
+      </button>
+      <div class="sb-footer-txt">ENGINex Platform</div>
+    </div>
+  </div>
+  <div class="main-wrap" id="mainWrap" id="mainWrap"><div class="topbar" id="topbar">
+      <button class="tog-btn" onclick="toggleSB()"><i class="bi bi-list"></i></button>
+      <img src="../../logo.png" class="tb-logo" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="tb-title">🏗️ Construction Materials</span><span class="tb-badge">Live Prices</span>
+      <div class="tb-right">
+        
+        <button class="tb-theme-btn" id="topbarThemeBtn" onclick="TI_toggleTheme()">
+          <i class="bi bi-moon-fill" id="topbarThemeIcon"></i>
+          <span id="topbarThemeLabel"> Dark Mode</span>
+        </button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="hero" style="background:linear-gradient(135deg,#064e3b,#10b981)">
+        <h1>Construction Materials</h1>
+        <p>Current market prices — Sulaymaniyah & Kurdistan Region. Updated weekly from local suppliers.</p>
+      </div>
+      <div class="card-grid"><div class="img-card" onclick="showMat(0)" style="cursor:pointer">
+  <img src="image/2.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-purple" style="margin-bottom:8px;display:inline-flex">Steel</span>
+    <div class="img-card-title">Reinforcement Steel Rebar</div>
+    <p class="img-card-sub" style="margin:6px 0 10px">Grade 60 ribbed bars Ø8–Ø32mm. 6m standard lengths. ASTM A615 certified.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800;color:var(--acc3);font-size:1rem">1,850 IQD/kg</div>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showMat(0)">Get Quote</button>
+    </div>
+  </div>
+</div><div class="img-card" onclick="showMat(1)" style="cursor:pointer">
+  <img src="image/3.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-blue" style="margin-bottom:8px;display:inline-flex">Cement</span>
+    <div class="img-card-title">Portland Cement OPC 52.5</div>
+    <p class="img-card-sub" style="margin:6px 0 10px">50kg bags. BS EN 197-1 standard. Sulaymaniyah Cement Plant. Also in bulk.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800;color:var(--acc3);font-size:1rem">18,500 IQD/bag</div>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showMat(1)">Get Quote</button>
+    </div>
+  </div>
+</div><div class="img-card" onclick="showMat(2)" style="cursor:pointer">
+  <img src="image/4.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-green" style="margin-bottom:8px;display:inline-flex">Aggregate</span>
+    <div class="img-card-title">Crushed Aggregate 20mm</div>
+    <p class="img-card-sub" style="margin:6px 0 10px">Clean crushed limestone aggregate for structural concrete mix.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800;color:var(--acc3);font-size:1rem">45,000 IQD/m³</div>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showMat(2)">Get Quote</button>
+    </div>
+  </div>
+</div><div class="img-card" onclick="showMat(3)" style="cursor:pointer">
+  <img src="image/5.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-yellow" style="margin-bottom:8px;display:inline-flex">Masonry</span>
+    <div class="img-card-title">Hollow Concrete Block 20cm</div>
+    <p class="img-card-sub" style="margin:6px 0 10px">40×20×20cm hollow block. Compression ≥5 MPa. 60 pcs/pallet.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800;color:var(--acc3);font-size:1rem">2,200 IQD/unit</div>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showMat(3)">Get Quote</button>
+    </div>
+  </div>
+</div><div class="img-card" onclick="showMat(4)" style="cursor:pointer">
+  <img src="image/6.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-blue" style="margin-bottom:8px;display:inline-flex">Finishes</span>
+    <div class="img-card-title">Ceramic Floor Tile 60×60</div>
+    <p class="img-card-sub" style="margin:6px 0 10px">Premium glazed ceramic tiles, rectified edges. Residential and commercial.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800;color:var(--acc3);font-size:1rem">32,000 IQD/m²</div>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showMat(4)">Get Quote</button>
+    </div>
+  </div>
+</div><div class="img-card" onclick="showMat(5)" style="cursor:pointer">
+  <img src="image/20251118_212849.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-purple" style="margin-bottom:8px;display:inline-flex">Waterproofing</span>
+    <div class="img-card-title">Waterproofing Membrane 4mm</div>
+    <p class="img-card-sub" style="margin:6px 0 10px">SBS modified bituminous membrane, torch-on. Roofs and basements.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800;color:var(--acc3);font-size:1rem">8,500 IQD/m²</div>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showMat(5)">Get Quote</button>
+    </div>
+  </div>
+</div><div class="img-card" onclick="showMat(6)" style="cursor:pointer">
+  <img src="image/2.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-green" style="margin-bottom:8px;display:inline-flex">Concrete</span>
+    <div class="img-card-title">Ready Mix Concrete C25</div>
+    <p class="img-card-sub" style="margin:6px 0 10px">C25/30 ready-mix delivered by transit mixer. Slump 120–160mm.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800;color:var(--acc3);font-size:1rem">85,000 IQD/m³</div>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showMat(6)">Get Quote</button>
+    </div>
+  </div>
+</div><div class="img-card" onclick="showMat(7)" style="cursor:pointer">
+  <img src="image/3.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-blue" style="margin-bottom:8px;display:inline-flex">Drainage</span>
+    <div class="img-card-title">HDPE Pipe Ø200mm</div>
+    <p class="img-card-sub" style="margin:6px 0 10px">PN10 rated HDPE pipe for drainage and water supply. 6m lengths.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800;color:var(--acc3);font-size:1rem">12,000 IQD/m</div>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showMat(7)">Get Quote</button>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="detailModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(4px)" onclick="if(event.target===this)closeModal()">
+  <div style="background:var(--card);border:1px solid var(--brd);border-radius:16px;width:92%;max-width:700px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.6)">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;background:var(--bg3);border-radius:16px 16px 0 0;flex-shrink:0">
+      <div id="modalTitle" style="font-weight:700;color:var(--txt);font-size:1.05rem"></div>
+      <button onclick="closeModal()" style="background:var(--bg);border:1px solid var(--brd);color:var(--txt2);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:14px">✕ Close</button>
+    </div>
+    <div id="modalBody" style="flex:1;overflow-y:auto;padding:24px;color:var(--txt2);line-height:1.8;font-size:14px"></div>
+  </div>
+</div>
+<script>
+function openModal(title, body) {
+  document.getElementById("modalTitle").innerHTML = title;
+  document.getElementById("modalBody").innerHTML = body;
+  var m = document.getElementById("detailModal");
+  m.style.display = "flex";
+}
+function closeModal() {
+  document.getElementById("detailModal").style.display = "none";
+}
+</script>
+<script>
+function toggleSB() {
+  var s = document.getElementById("sidebar");
+  var m = document.getElementById("mainWrap");
+  s.classList.toggle("closed");
+  if (m) m.classList.toggle("sb-closed");
+}
+</script>
+<script>
+var MATS_DATA = [
+  { name:`Reinforcement Steel Rebar`, cat:`Steel`, price:`1,850 IQD/kg`, full:`Grade 60 deformed steel reinforcing bars conforming to ASTM A615. Available in diameters Ø8, Ø10, Ø12, Ø16, Ø20, Ø25, Ø32mm. Standard 6m lengths. Minimum yield strength 420 MPa. Supply from certified local distributors with mill certificates. Minimum order: 1 tonne. Delivery within Sulaymaniyah: 2-3 days. Bulk orders 10+ tonnes: negotiable pricing.` },
+  { name:`Portland Cement OPC 52.5`, cat:`Cement`, price:`18,500 IQD/bag`, full:`Ordinary Portland Cement class 52.5N conforming to BS EN 197-1. Produced at Sulaymaniyah Cement Plant. 28-day compressive strength ≥52.5 MPa. Setting time: initial ≥45 min, final ≤600 min. Suitable for all general structural concrete including foundations, columns, slabs, and precast elements. Bulk supply available in tanker trucks from 20 tonnes minimum.` },
+  { name:`Crushed Aggregate 20mm`, cat:`Aggregate`, price:`45,000 IQD/m³`, full:`Crushed limestone coarse aggregate with 20mm nominal maximum size. Complies with BS EN 12620. Flakiness index <35%. Water absorption <2%. Los Angeles abrasion <40%. Suitable for all structural concrete grades up to C40/50. Also available in 10mm and 14mm sizes. Washed and graded. Delivery by tipper truck, minimum 6m³. Price includes delivery within 30km of Sulaymaniyah.` },
+  { name:`Hollow Concrete Block 20cm`, cat:`Masonry`, price:`2,200 IQD/unit`, full:`Standard hollow concrete building blocks 400×200×200mm. Minimum compressive strength 5.0 MPa (BS EN 771-3). Two-core hollow design reduces weight and improves thermal insulation. Applications: partition walls, external walls (with insulation), boundary walls. One pallet = 60 blocks = 4.8 m² of wall. Price includes delivery to site within Sulaymaniyah. Solid blocks also available at 2,800 IQD/unit.` },
+  { name:`Ceramic Floor Tile 60×60`, cat:`Finishes`, price:`32,000 IQD/m²`, full:`Premium glazed ceramic floor tiles 600×600mm, thickness 10mm. Rectified edges for minimal grout joints (1-2mm). Slip resistance class R9 (dry areas), R10 (wet areas available). Water absorption <3%. Available in 12 standard colours. Box coverage: 1.08 m² (3 tiles/box). Suitable for residential and light commercial applications. Italian and Spanish imported brands available at premium prices. Installation materials (adhesive, grout) sold separately.` },
+  { name:`Waterproofing Membrane 4mm`, cat:`Waterproofing`, price:`8,500 IQD/m²`, full:`SBS (Styrene-Butadiene-Styrene) modified bituminous waterproofing membrane, 4mm total thickness. Self-adhesive granule surface. Application: torch-on method. Suitable for flat roofs, underground basement walls, planter boxes, and water features. Tensile strength >500 N/50mm. Elongation >40%. Temperature resistance: -10°C to +100°C. Overlap requirement: 100mm longitudinal, 150mm end laps. Coverage: 10 m² per roll (1×10m). Primer required on concrete surfaces.` },
+  { name:`Ready Mix Concrete C25`, cat:`Concrete`, price:`85,000 IQD/m³`, full:`Ready-mixed concrete grade C25/30 (fck=25 MPa cube, fck,cyl=30 MPa) conforming to BS EN 206. Delivered by transit mixer trucks (6–8 m³ capacity). Slump 120–160mm (S3 class). Water/cement ratio ≤0.55. Minimum cement content 300 kg/m³. 28-day strength guarantee with test cubes provided. Available grades: C20, C25, C30, C35, C40. Retarder available for pours >1 hour drive. Minimum order 4m³. Pumping surcharge applies for pumped concrete.` },
+  { name:`HDPE Pipe Ø200mm`, cat:`Drainage`, price:`12,000 IQD/m`, full:`High-Density Polyethylene (HDPE) pressure pipe PE100 grade. Nominal diameter 200mm (OD 225mm). Pressure rating PN10 (10 bar). Complies with ISO 4427. Jointing by butt fusion welding or electrofusion fittings. Applications: water supply mains, drainage, sewerage, irrigation. Smooth internal bore minimises friction losses. Excellent chemical resistance. 50-year design life. Available in 6m lengths or coils (up to Ø110mm). All fittings (bends, tees, reducers) available.` },
+];
+
+function showMat(i) {
+  var d = MATS_DATA[i];
+  openModal(d.cat + ' — ' + d.name,
+    '<div style="font-size:1.2rem;font-weight:800;color:var(--acc3);margin-bottom:12px">' + d.price + '</div>' +
+    '<div style="background:var(--bg3);border-radius:8px;padding:14px;color:var(--txt2);line-height:1.75">' + d.full + '</div>' +
+    '<div style="margin-top:16px;display:flex;gap:10px">' +
+    '<button class="btn btn-grad" onclick="closeModal()"><i class="bi bi-telephone"></i> Request Quote</button>' +
+    '<button class="btn btn-ghost" onclick="closeModal()">Close</button></div>'
+  );
+}
+</script>
+</body></html>

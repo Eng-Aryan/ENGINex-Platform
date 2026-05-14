@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en"><head>
+<script>document.documentElement.setAttribute("data-theme",localStorage.getItem("ti-theme")||"dark");</script><!-- anti-flash -->
+
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Engineering Calculator — ENGINex</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+<link rel="stylesheet" href="../../ti.css"/>
+<script src="../../ti.js" defer></script>
+<style>.main-wrap{flex:1;margin-left:240px;transition:margin-left .3s;min-height:100vh}.main-wrap.sb-closed{margin-left:62px}</style>
+</head><body>
+<div class="page-wrap">
+  <div class="sidebar" id="sidebar">
+    <div class="sb-logo-area">
+      <img src="../../logo.png" class="sb-logo-img" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="sb-logo-name">ENGINex</span>
+    </div>
+    <div class="sb-nav">
+      <a href="../../index.html" class="sb-btn"><i class="bi bi-house-fill"></i><span>Home</span></a>
+      <a href="../../page/boq_ai/boq.html" class="sb-btn"><i class="bi bi-calculator-fill"></i><span>BOQ AI</span></a>
+      <a href="../../page/field_team/field.html" class="sb-btn"><i class="bi bi-people-fill"></i><span>Field Team</span></a>
+            <a href="../../page/job/job.html" class="sb-btn"><i class="bi bi-briefcase-fill"></i><span>Job Center</span></a>
+      <a href="../../page/library/index.html" class="sb-btn"><i class="bi bi-book-half"></i><span>Library</span></a>
+      <a href="../../page/news/news.html" class="sb-btn"><i class="bi bi-megaphone-fill"></i><span>News</span></a>
+      <a href="../../page/estate/estate.html" class="sb-btn"><i class="bi bi-buildings-fill"></i><span>Estate</span></a>
+      <a href="../../page/album/index.html" class="sb-btn"><i class="bi bi-mortarboard-fill"></i><span>Courses</span></a>
+      <a href="../../page/club/club.html" class="sb-btn"><i class="bi bi-award-fill"></i><span>ENGINex Club</span></a>
+      <a href="../../page/materials/mat.html" class="sb-btn"><i class="bi bi-bricks"></i><span>Materials</span></a>
+      <a href="../../page/calculator/calc.html" class="sb-btn active"><i class="bi bi-calculator"></i><span>Calculator</span></a>
+      <a href="../../page/contact/contact.html" class="sb-btn"><i class="bi bi-envelope-fill"></i><span>Contact</span></a>
+      <a href="../../page/profile/profile.html" class="sb-btn"><i class="bi bi-person-circle"></i><span>My Profile</span></a>
+    </div>
+    <div class="sb-footer">
+      <button class="sb-theme-btn" onclick="TI_toggleTheme()"><i class="bi bi-moon-fill"></i><span> Dark Mode</span></button>
+      <div class="sb-footer-txt">TI Platform v5</div>
+    </div>
+  </div>
+  <div class="main-wrap" id="mainWrap" id="mainWrap">
+    <div class="topbar" id="topbar">
+    <button class="tog-btn" onclick="toggleSB()"><i class="bi bi-list"></i></button>
+    <img src="../../logo.png" class="tb-logo" alt="ENGINex" onerror="this.style.display='none'"/>
+    <span class="tb-title">Engineering Calculator</span><span class="tb-badge">BOQ Tools</span>
+    <div class="tb-right">
+      <button class="tb-theme-btn" id="topbarThemeBtn" onclick="TI_toggleTheme()">
+        <i class="bi bi-moon-fill" id="topbarThemeIcon"></i>
+        <span id="topbarThemeLabel"> Dark Mode</span>
+      </button>
+    </div>
+  </div>
+    <div class="content">
+<div class="hero" style="background:linear-gradient(135deg,#1e3a5f,#2563eb)"><h1>🔢 Engineering Calculator</h1><p>Quick calculations for BOQ, concrete, steel, and structural engineering.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px">
+
+  <div class="card"><h5 style="color:var(--txt);font-weight:700;margin-bottom:14px">🏗️ Concrete Volume</h5>
+    <div class="form-group"><label class="form-group label" style="font-size:12px;color:var(--txt2)">Length (m)</label><input class="form-control" id="cl" type="number" placeholder="10"/></div>
+    <div class="form-row">
+      <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Width (m)</label><input class="form-control" id="cw" type="number" placeholder="8"/></div>
+      <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Thickness (m)</label><input class="form-control" id="ct" type="number" placeholder="0.5"/></div>
+    </div>
+    <button class="btn btn-primary" onclick="calcConcrete()">Calculate</button>
+    <div id="cr" style="margin-top:12px;font-size:1.1rem;font-weight:700;color:var(--acc)"></div>
+  </div>
+
+  <div class="card"><h5 style="color:var(--txt);font-weight:700;margin-bottom:14px">🔩 Steel Rebar Weight</h5>
+    <div class="form-row">
+      <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Diameter (mm)</label>
+        <select class="form-control" id="sd"><option value="0.395">Ø8</option><option value="0.617">Ø10</option><option value="0.888">Ø12</option><option value="1.578" selected>Ø16</option><option value="2.466">Ø20</option><option value="3.854">Ø25</option><option value="6.313">Ø32</option></select>
+      </div>
+      <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Total Length (m)</label><input class="form-control" id="sl" type="number" placeholder="200"/></div>
+    </div>
+    <button class="btn btn-primary" onclick="calcSteel()">Calculate</button>
+    <div id="sr" style="margin-top:12px;font-size:1.1rem;font-weight:700;color:var(--acc)"></div>
+  </div>
+
+  <div class="card"><h5 style="color:var(--txt);font-weight:700;margin-bottom:14px">🏠 Floor Area</h5>
+    <div class="form-row">
+      <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Length (m)</label><input class="form-control" id="fl" type="number" placeholder="12"/></div>
+      <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Width (m)</label><input class="form-control" id="fw" type="number" placeholder="8"/></div>
+    </div>
+    <button class="btn btn-primary" onclick="calcFloor()">Calculate</button>
+    <div id="fr" style="margin-top:12px;font-size:1.1rem;font-weight:700;color:var(--acc)"></div>
+  </div>
+
+  <div class="card"><h5 style="color:var(--txt);font-weight:700;margin-bottom:14px">🧱 Block Wall</h5>
+    <div class="form-row">
+      <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Wall Length (m)</label><input class="form-control" id="wl" type="number" placeholder="10"/></div>
+      <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Height (m)</label><input class="form-control" id="wh" type="number" placeholder="3"/></div>
+    </div>
+    <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Openings Area (m²)</label><input class="form-control" id="wo" type="number" placeholder="0"/></div>
+    <button class="btn btn-primary" onclick="calcWall()">Calculate</button>
+    <div id="wr" style="margin-top:12px;font-size:1.1rem;font-weight:700;color:var(--acc)"></div>
+  </div>
+
+  <div class="card"><h5 style="color:var(--txt);font-weight:700;margin-bottom:14px">🪟 Plaster Area</h5>
+    <div class="form-row">
+      <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Perimeter (m)</label><input class="form-control" id="pl" type="number" placeholder="40"/></div>
+      <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Height (m)</label><input class="form-control" id="ph" type="number" placeholder="3"/></div>
+    </div>
+    <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Openings (m²)</label><input class="form-control" id="po" type="number" placeholder="0"/></div>
+    <button class="btn btn-primary" onclick="calcPlaster()">Calculate</button>
+    <div id="pr2" style="margin-top:12px;font-size:1.1rem;font-weight:700;color:var(--acc)"></div>
+  </div>
+
+  <div class="card"><h5 style="color:var(--txt);font-weight:700;margin-bottom:14px">🕳️ Excavation Volume</h5>
+    <div class="form-row">
+      <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Length (m)</label><input class="form-control" id="el" type="number" placeholder="20"/></div>
+      <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Width (m)</label><input class="form-control" id="ew" type="number" placeholder="15"/></div>
+    </div>
+    <div class="form-group"><label style="font-size:12px;color:var(--txt2)">Depth (m)</label><input class="form-control" id="ed" type="number" placeholder="2"/></div>
+    <button class="btn btn-primary" onclick="calcExcav()">Calculate</button>
+    <div id="er" style="margin-top:12px;font-size:1.1rem;font-weight:700;color:var(--acc)"></div>
+  </div>
+
+</div></div>
+  </div>
+</div><script>
+function toggleSB(){var s=document.getElementById("sidebar"),m=document.getElementById("mainWrap");s.classList.toggle("closed");if(m)m.classList.toggle("sb-closed");}
+</script><script>
+function g(id){return parseFloat(document.getElementById(id).value)||0;}
+function show(id,msg){document.getElementById(id).innerHTML=msg;}
+function calcConcrete(){var v=g("cl")*g("cw")*g("ct");show("cr","Volume = "+v.toFixed(2)+" m³ (incl. 7% waste: "+(v*1.07).toFixed(2)+" m³)");}
+function calcSteel(){var w=g("sd")*g("sl");show("sr","Weight = "+w.toFixed(2)+" kg = "+(w/1000).toFixed(3)+" tonnes");}
+function calcFloor(){var a=g("fl")*g("fw");show("fr","Area = "+a.toFixed(2)+" m² (incl. 10% waste: "+(a*1.1).toFixed(2)+" m²)");}
+function calcWall(){var a=g("wl")*g("wh")-g("wo");var blocks=Math.ceil(a/0.08*1.05);show("wr","Wall area = "+a.toFixed(2)+" m² | Blocks needed: "+blocks+" pcs");}
+function calcPlaster(){var a=g("pl")*g("ph")-g("po");show("pr2","Plaster area = "+a.toFixed(2)+" m² (incl. 10% waste: "+(a*1.1).toFixed(2)+" m²)");}
+function calcExcav(){var v=g("el")*g("ew")*g("ed");show("er","Excavation = "+v.toFixed(2)+" m³ (bulking 25%: "+(v*1.25).toFixed(2)+" m³ loose)");}
+</script>
+</body></html>

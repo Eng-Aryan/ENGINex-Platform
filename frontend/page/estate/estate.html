@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.setAttribute("data-theme",localStorage.getItem("ti-theme")||"dark");</script><!-- anti-flash -->
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ENGINex Estate — ENGINex</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+<link rel="stylesheet" href="../../ti.css"/>
+<script src="../../ti.js" defer></script>
+
+<style>.main-wrap{flex:1;margin-left:240px;transition:margin-left .3s;min-height:100vh}.main-wrap.sb-closed{margin-left:62px}</style>
+</head><body>
+<div class="page-wrap"><div class="sidebar" id="sidebar">
+    <div class="sb-logo-area">
+      <img src="../../logo.png" class="sb-logo-img" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="sb-logo-name">ENGINex</span>
+    </div>
+    <div class="sb-nav">
+      <a href="../../index.html" class="sb-btn"><i class="bi bi-house-fill"></i><span>Home</span></a>
+      <a href="../../page/boq_ai/boq.html" class="sb-btn"><i class="bi bi-calculator-fill"></i><span>BOQ AI</span></a>
+      <a href="../../page/field_team/field.html" class="sb-btn"><i class="bi bi-people-fill"></i><span>Field Team</span></a>
+            <a href="../../page/job/job.html" class="sb-btn"><i class="bi bi-briefcase-fill"></i><span>Job Center</span></a>
+      <a href="../../page/library/index.html" class="sb-btn"><i class="bi bi-book-half"></i><span>Library</span></a>
+      <a href="../../page/news/news.html" class="sb-btn"><i class="bi bi-megaphone-fill"></i><span>News</span></a>
+      <a href="../../page/estate/estate.html" class="sb-btn active"><i class="bi bi-buildings-fill"></i><span>Estate</span></a>
+      <a href="../../page/album/index.html" class="sb-btn"><i class="bi bi-mortarboard-fill"></i><span>Courses</span></a>
+      <a href="../../page/club/club.html" class="sb-btn"><i class="bi bi-award-fill"></i><span>ENGINex Club</span></a>
+      <a href="../../page/materials/mat.html" class="sb-btn"><i class="bi bi-bricks"></i><span>Materials</span></a>
+      <a href="../../page/calculator/calc.html" class="sb-btn"><i class="bi bi-calculator"></i><span>Calculator</span></a>
+      <a href="../../page/contact/contact.html" class="sb-btn"><i class="bi bi-envelope-fill"></i><span>Contact</span></a>
+      <a href="../../page/profile/profile.html" class="sb-btn"><i class="bi bi-person-circle"></i><span>My Profile</span></a>
+    </div>
+    <div class="sb-footer">
+      <button class="sb-theme-btn" onclick="TI_toggleTheme()">
+        <i class="bi bi-moon-fill"></i><span> Dark Mode</span>
+      </button>
+      <div class="sb-footer-txt">ENGINex Platform</div>
+    </div>
+  </div>
+  <div class="main-wrap" id="mainWrap" id="mainWrap"><div class="topbar" id="topbar">
+      <button class="tog-btn" onclick="toggleSB()"><i class="bi bi-list"></i></button>
+      <img src="../../logo.png" class="tb-logo" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="tb-title">🏘️ ENGINex Estate</span><span class="tb-badge">Properties</span>
+      <div class="tb-right">
+        
+        <button class="tb-theme-btn" id="topbarThemeBtn" onclick="TI_toggleTheme()">
+          <i class="bi bi-moon-fill" id="topbarThemeIcon"></i>
+          <span id="topbarThemeLabel"> Dark Mode</span>
+        </button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="hero" style="background:linear-gradient(135deg,#1e3a5f,#1d4ed8)">
+        <h1>ENGINex Estate</h1>
+        <p>Premium residential and commercial properties across Kurdistan Region.</p>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" onclick="fp(this,'all')">All</button>
+        <button class="btn btn-ghost btn-sm" onclick="fp(this,'sale')">For Sale</button>
+        <button class="btn btn-ghost btn-sm" onclick="fp(this,'rent')">For Rent</button>
+      </div>
+      <div class="card-grid" id="propGrid"><div class="img-card prop-card" data-f="sale" onclick="showProp(0)" style="cursor:pointer">
+  <img src="image/1.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-green" style="margin-bottom:8px;display:inline-flex">For Sale</span>
+    <div class="img-card-title">Modern Villa — 350m²</div>
+    <div style="font-size:.8rem;color:var(--txt2);margin:4px 0">📍 Sulaymaniyah, Zone A</div>
+    <div style="font-size:.8rem;color:var(--txt2);margin-bottom:10px">🏠 5 Bed / 4 Bath / 2 Garage</div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800;color:var(--acc);font-size:1rem">$285,000</div>
+      <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();showProp(0)">View Details</button>
+    </div>
+  </div>
+</div><div class="img-card prop-card" data-f="sale" onclick="showProp(1)" style="cursor:pointer">
+  <img src="image/2.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-green" style="margin-bottom:8px;display:inline-flex">For Sale</span>
+    <div class="img-card-title">Luxury Apartment — 180m²</div>
+    <div style="font-size:.8rem;color:var(--txt2);margin:4px 0">📍 Erbil, English Village</div>
+    <div style="font-size:.8rem;color:var(--txt2);margin-bottom:10px">🏠 3 Bed / 2 Bath / Parking</div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800;color:var(--acc);font-size:1rem">$140,000</div>
+      <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();showProp(1)">View Details</button>
+    </div>
+  </div>
+</div><div class="img-card prop-card" data-f="sale" onclick="showProp(2)" style="cursor:pointer">
+  <img src="image/3.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-green" style="margin-bottom:8px;display:inline-flex">For Sale</span>
+    <div class="img-card-title">Family Home — 220m²</div>
+    <div style="font-size:.8rem;color:var(--txt2);margin:4px 0">📍 Sulaymaniyah, Azadi</div>
+    <div style="font-size:.8rem;color:var(--txt2);margin-bottom:10px">🏠 4 Bed / 3 Bath / Garden</div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800;color:var(--acc);font-size:1rem">$195,000</div>
+      <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();showProp(2)">View Details</button>
+    </div>
+  </div>
+</div><div class="img-card prop-card" data-f="sale" onclick="showProp(3)" style="cursor:pointer">
+  <img src="image/1.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-blue" style="margin-bottom:8px;display:inline-flex">For Sale</span>
+    <div class="img-card-title">Commercial Plot — 500m²</div>
+    <div style="font-size:.8rem;color:var(--txt2);margin:4px 0">📍 Sulaymaniyah City Centre</div>
+    <div style="font-size:.8rem;color:var(--txt2);margin-bottom:10px">🏠 Commercial / Mixed-use zone</div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800;color:var(--acc);font-size:1rem">$450,000</div>
+      <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();showProp(3)">View Details</button>
+    </div>
+  </div>
+</div><div class="img-card prop-card" data-f="rent" onclick="showProp(4)" style="cursor:pointer">
+  <img src="image/2.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-blue" style="margin-bottom:8px;display:inline-flex">For Rent</span>
+    <div class="img-card-title">Penthouse — 250m²</div>
+    <div style="font-size:.8rem;color:var(--txt2);margin:4px 0">📍 Erbil, Gulan</div>
+    <div style="font-size:.8rem;color:var(--txt2);margin-bottom:10px">🏠 4 Bed / 3 Bath / Rooftop</div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800;color:var(--acc);font-size:1rem">$2,800/mo</div>
+      <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();showProp(4)">View Details</button>
+    </div>
+  </div>
+</div><div class="img-card prop-card" data-f="rent" onclick="showProp(5)" style="cursor:pointer">
+  <img src="image/3.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <span class="badge badge-purple" style="margin-bottom:8px;display:inline-flex">For Rent</span>
+    <div class="img-card-title">Office Space — 120m²</div>
+    <div style="font-size:.8rem;color:var(--txt2);margin:4px 0">📍 Sulaymaniyah, Bakhtiary</div>
+    <div style="font-size:.8rem;color:var(--txt2);margin-bottom:10px">🏠 Open plan / Meeting rooms</div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800;color:var(--acc);font-size:1rem">$2,500/mo</div>
+      <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();showProp(5)">View Details</button>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="detailModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(4px)" onclick="if(event.target===this)closeModal()">
+  <div style="background:var(--card);border:1px solid var(--brd);border-radius:16px;width:92%;max-width:700px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.6)">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;background:var(--bg3);border-radius:16px 16px 0 0;flex-shrink:0">
+      <div id="modalTitle" style="font-weight:700;color:var(--txt);font-size:1.05rem"></div>
+      <button onclick="closeModal()" style="background:var(--bg);border:1px solid var(--brd);color:var(--txt2);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:14px">✕ Close</button>
+    </div>
+    <div id="modalBody" style="flex:1;overflow-y:auto;padding:24px;color:var(--txt2);line-height:1.8;font-size:14px"></div>
+  </div>
+</div>
+<script>
+function openModal(title, body) {
+  document.getElementById("modalTitle").innerHTML = title;
+  document.getElementById("modalBody").innerHTML = body;
+  var m = document.getElementById("detailModal");
+  m.style.display = "flex";
+}
+function closeModal() {
+  document.getElementById("detailModal").style.display = "none";
+}
+</script>
+<script>
+function toggleSB() {
+  var s = document.getElementById("sidebar");
+  var m = document.getElementById("mainWrap");
+  s.classList.toggle("closed");
+  if (m) m.classList.toggle("sb-closed");
+}
+</script>
+<script>
+var PROPS_DATA = [
+  { title: `Modern Villa — 350m²`, loc: `Sulaymaniyah, Zone A`, price: `$285,000`, feat: `5 Bed / 4 Bath / 2 Garage`, status: `For Sale`, img: `image/1.jpg`, full: `<img src="image/1.jpg" style="width:100%;border-radius:10px;margin-bottom:16px;max-height:250px;object-fit:cover" onerror="this.style.display='none'"/>
+<p><strong style="color:var(--txt)">Property Details:</strong></p>
+<ul style="margin:8px 0 8px 20px;line-height:2.2">
+  <li>🏠 Type: Detached Villa</li><li>📐 Area: 350 m²</li><li>🛏️ Bedrooms: 5</li><li>🚿 Bathrooms: 4</li>
+  <li>🚗 Garage: 2 cars</li><li>📍 Location: Zone A, Sulaymaniyah</li><li>💰 Price: $285,000</li><li>📅 Available: Immediately</li>
+</ul><p>A stunning modern villa with open-plan living, marble flooring, smart home system, rooftop terrace, and landscaped garden. Master suite with en-suite bathroom and walk-in wardrobe. German kitchen appliances included.</p>` },
+  { title: `Luxury Apartment — 180m²`, loc: `Erbil, English Village`, price: `$140,000`, feat: `3 Bed / 2 Bath / Parking`, status: `For Sale`, img: `image/2.jpg`, full: `<p><strong style="color:var(--txt)">Property Details:</strong></p>
+<ul style="margin:8px 0 8px 20px;line-height:2.2">
+  <li>🏠 Type: Luxury Apartment</li><li>📐 Area: 180 m²</li><li>🛏️ Bedrooms: 3</li><li>🚿 Bathrooms: 2</li>
+  <li>🚗 Parking: 1 underground space</li><li>📍 Location: English Village, Erbil</li><li>💰 Price: $140,000</li><li>🏢 Floor: 8th (with lift)</li>
+</ul><p>High-specification apartment with panoramic city views, gym access, 24-hour security, and covered parking. Close to international schools and shopping centres.</p>` },
+  { title: `Family Home — 220m²`, loc: `Sulaymaniyah, Azadi`, price: `$195,000`, feat: `4 Bed / 3 Bath / Garden`, status: `For Sale`, img: `image/3.jpg`, full: `<p><strong style="color:var(--txt)">Property Details:</strong></p>
+<ul style="margin:8px 0 8px 20px;line-height:2.2">
+  <li>🏠 Type: Detached House</li><li>📐 Area: 220 m²</li><li>🛏️ Bedrooms: 4</li><li>🚿 Bathrooms: 3</li>
+  <li>🌿 Garden: 150 m²</li><li>📍 Location: Azadi District, Sulaymaniyah</li><li>💰 Price: $195,000</li>
+</ul><p>Spacious family home with large private garden, solar water heating, generator, and storage room. Quiet neighbourhood, 5 minutes from schools and markets.</p>` },
+  { title: `Commercial Plot — 500m²`, loc: `Sulaymaniyah City Centre`, price: `$450,000`, feat: `Commercial / Mixed-use zone`, status: `For Sale`, img: `image/1.jpg`, full: `<p><strong style="color:var(--txt)">Plot Details:</strong></p>
+<ul style="margin:8px 0 8px 20px;line-height:2.2">
+  <li>📐 Area: 500 m²</li><li>🏗️ Zoning: Commercial / Mixed-use</li><li>📍 Location: City Centre, Sulaymaniyah</li>
+  <li>💰 Price: $450,000</li><li>📜 Title deed: Available</li><li>🏢 Permitted: Up to 12 floors</li>
+</ul><p>Prime location in the heart of Sulaymaniyah city centre. All utilities connected. Ideal for commercial tower, hotel, or mixed-use development. Surrounded by banks, restaurants, and government offices.</p>` },
+  { title: `Penthouse — 250m²`, loc: `Erbil, Gulan`, price: `$2,800/mo`, feat: `4 Bed / 3 Bath / Rooftop`, status: `For Rent`, img: `image/2.jpg`, full: `<p><strong style="color:var(--txt)">Rental Details:</strong></p>
+<ul style="margin:8px 0 8px 20px;line-height:2.2">
+  <li>🏠 Type: Penthouse</li><li>📐 Area: 250 m²</li><li>🛏️ Bedrooms: 4</li><li>🚿 Bathrooms: 3</li>
+  <li>🏔️ Private rooftop terrace</li><li>📍 Location: Gulan, Erbil</li><li>💰 Rent: $2,800/month</li><li>📅 Minimum lease: 1 year</li>
+</ul><p>Exclusive top-floor penthouse with private rooftop terrace offering panoramic views. Fully furnished option available. Building includes pool, gym, concierge service, and secure underground parking.</p>` },
+  { title: `Office Space — 120m²`, loc: `Sulaymaniyah, Bakhtiary`, price: `$2,500/mo`, feat: `Open plan / Meeting rooms`, status: `For Rent`, img: `image/3.jpg`, full: `<p><strong style="color:var(--txt)">Office Details:</strong></p>
+<ul style="margin:8px 0 8px 20px;line-height:2.2">
+  <li>🏢 Type: Commercial Office</li><li>📐 Area: 120 m²</li><li>📍 Location: Bakhtiary, Sulaymaniyah</li>
+  <li>💰 Rent: $2,500/month</li><li>🚗 Parking: 3 dedicated spaces</li><li>📅 Available: Immediately</li>
+</ul><p>Modern open-plan office with 2 private meeting rooms, reception area, kitchen, and 3 private parking spaces. High-speed fibre internet included. Building has 24-hour security and backup generator. 3rd floor with lift access.</p>` },
+];
+
+function showProp(i) {
+  var d = PROPS_DATA[i];
+  openModal(d.status + ' — ' + d.title, '<h3 style="color:var(--acc);margin-bottom:4px">' + d.price + '</h3><div style="color:var(--txt2);font-size:.85rem;margin-bottom:14px">📍 ' + d.loc + '</div>' + d.full);
+}
+function fp(b, f) {
+  document.querySelectorAll('.prop-card').forEach(function(c) {
+    c.style.display = (f==='all' || c.dataset.f===f) ? '' : 'none';
+  });
+  document.querySelectorAll('[onclick*="fp"]').forEach(function(x) { x.className='btn btn-ghost btn-sm'; });
+  b.className = 'btn btn-primary btn-sm';
+}
+</script>
+</body></html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.setAttribute("data-theme",localStorage.getItem("ti-theme")||"dark");</script><!-- anti-flash -->
+
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Field Team — ENGINex</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+<link rel="stylesheet" href="../../ti.css"/>
+<script src="../../ti.js" defer></script>
+<style>body,html{height:100%;overflow:hidden}.page-wrap,.main-wrap{height:100%;overflow:hidden}.main-wrap{display:flex;flex-direction:column}.main-scroll{flex:1;overflow-y:auto;padding:20px}.staff-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}.progress-bg{height:4px;border-radius:20px;background:var(--brd);margin-top:6px;overflow:hidden}.progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:.4s}</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sb-logo-area">
+      <img src="../../logo.png" class="sb-logo-img" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="sb-logo-name">ENGINex</span>
+    </div>
+    <div class="sb-nav">
+      <a href="../../index.html" class="sb-btn"><i class="bi bi-house-fill"></i><span>Home</span></a>
+      <a href="../../page/boq_ai/boq.html" class="sb-btn"><i class="bi bi-calculator-fill"></i><span>BOQ AI</span></a>
+      <a href="../../page/field_team/field.html" class="sb-btn active"><i class="bi bi-people-fill"></i><span>Field Team</span></a>
+            <a href="../../page/job/job.html" class="sb-btn"><i class="bi bi-briefcase-fill"></i><span>Job Center</span></a>
+      <a href="../../page/library/index.html" class="sb-btn"><i class="bi bi-book-half"></i><span>Library</span></a>
+      <a href="../../page/news/news.html" class="sb-btn"><i class="bi bi-megaphone-fill"></i><span>News</span></a>
+      <a href="../../page/estate/estate.html" class="sb-btn"><i class="bi bi-buildings-fill"></i><span>Estate</span></a>
+      <a href="../../page/album/index.html" class="sb-btn"><i class="bi bi-mortarboard-fill"></i><span>Courses</span></a>
+      <a href="../../page/club/club.html" class="sb-btn"><i class="bi bi-award-fill"></i><span>ENGINex Club</span></a>
+      <a href="../../page/materials/mat.html" class="sb-btn"><i class="bi bi-bricks"></i><span>Materials</span></a>
+      <a href="../../page/calculator/calc.html" class="sb-btn"><i class="bi bi-calculator"></i><span>Calculator</span></a>
+      <a href="../../page/contact/contact.html" class="sb-btn"><i class="bi bi-envelope-fill"></i><span>Contact</span></a>
+      <a href="../../page/profile/profile.html" class="sb-btn"><i class="bi bi-person-circle"></i><span>My Profile</span></a>
+    </div>
+    <div class="sb-footer">
+      <button class="sb-theme-btn" onclick="TI_toggleTheme()"><i class="bi bi-moon-fill"></i><span> Dark Mode</span></button>
+      <div class="sb-footer-txt">TI Platform v5</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-wrap" id="mainWrap">
+    <div class="topbar" id="topbar">
+      <button class="tog-btn" onclick="toggleSB()"><i class="bi bi-list"></i></button>
+      <img src="../../logo.png" class="tb-logo" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="tb-title">🏗️ Field Team Management</span>
+      <span class="tb-badge">Construction Manager</span>
+      <div class="tb-right">
+        <button class="tb-theme-btn" id="topbarThemeBtn" onclick="TI_toggleTheme()">
+          <i class="bi bi-moon-fill" id="topbarThemeIcon"></i>
+          <span id="topbarThemeLabel"> Dark Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="main-scroll">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-num" id="sP" style="color:var(--acc)">0</div><div class="stat-lbl">Projects</div></div>
+        <div class="stat-box"><div class="stat-num" id="sS" style="color:var(--acc2)">0</div><div class="stat-lbl">Staff</div></div>
+        <div class="stat-box"><div class="stat-num" id="sT">0</div><div class="stat-lbl">Total Tasks</div></div>
+        <div class="stat-box"><div class="stat-num" id="sPn" style="color:var(--warn)">0</div><div class="stat-lbl">Pending</div></div>
+        <div class="stat-box"><div class="stat-num" id="sIn" style="color:var(--acc2)">0</div><div class="stat-lbl">In Progress</div></div>
+        <div class="stat-box"><div class="stat-num" id="sDn" style="color:var(--acc3)">0</div><div class="stat-lbl">Completed</div></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="tab(this,'projects')"><i class="bi bi-folder2-open"></i> Projects</button>
+        <button class="tab-btn" onclick="tab(this,'staff')"><i class="bi bi-people"></i> Staff</button>
+        <button class="tab-btn" onclick="tab(this,'tasks')"><i class="bi bi-list-task"></i> Tasks</button>
+        <button class="tab-btn" onclick="tab(this,'reports')"><i class="bi bi-clipboard-data"></i> Reports</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-projects">
+        <div class="form-panel">
+          <h5><i class="bi bi-plus-circle"></i> New Project</h5>
+          <div class="form-row">
+            <div class="form-group"><label>Project Name</label><input class="form-control" id="pN" placeholder="e.g. Residential Block A"/></div>
+            <div class="form-group"><label>Location</label><input class="form-control" id="pL" placeholder="e.g. Sulaymaniyah"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Start Date</label><input type="date" class="form-control" id="pS"/></div>
+            <div class="form-group"><label>End Date</label><input type="date" class="form-control" id="pE"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Budget (IQD)</label><input type="number" class="form-control" id="pB" placeholder="0"/></div>
+            <div class="form-group"><label>Manager</label><input class="form-control" id="pM" placeholder="Name"/></div>
+          </div>
+          <div class="form-group"><label>Description</label><textarea class="form-control" id="pD" rows="2" placeholder="Details..."></textarea></div>
+          <button class="btn btn-grad" onclick="addProject()"><i class="bi bi-plus-lg"></i> Add Project</button>
+        </div>
+        <div class="card-grid" id="projGrid"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-staff">
+        <div class="form-panel">
+          <h5><i class="bi bi-person-plus"></i> Add Staff Member</h5>
+          <div class="form-row">
+            <div class="form-group"><label>Full Name</label><input class="form-control" id="sN" placeholder="Full name"/></div>
+            <div class="form-group"><label>Role</label><select class="form-control" id="sR"><option>Site Engineer</option><option>Civil Engineer</option><option>Structural Engineer</option><option>Surveyor</option><option>Foreman</option><option>Safety Officer</option><option>QC Inspector</option><option>Electrician</option><option>Plumber</option><option>Mason</option><option>Carpenter</option><option>Laborer</option><option>Project Manager</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Phone</label><input class="form-control" id="sPh" placeholder="+964..."/></div>
+            <div class="form-group"><label>Project</label><select class="form-control" id="sPr"><option value="">— None —</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Salary (IQD/mo)</label><input type="number" class="form-control" id="sSal" placeholder="0"/></div>
+            <div class="form-group"><label>Status</label><select class="form-control" id="sSt"><option>Active</option><option>On Leave</option><option>Inactive</option></select></div>
+          </div>
+          <button class="btn btn-grad" onclick="addStaff()"><i class="bi bi-person-plus"></i> Add Staff</button>
+        </div>
+        <div class="card-grid" id="staffGrid"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-tasks">
+        <div class="form-panel">
+          <h5><i class="bi bi-plus-circle"></i> Add Task</h5>
+          <div class="form-row">
+            <div class="form-group"><label>Task Title</label><input class="form-control" id="tT" placeholder="e.g. Pour foundation concrete"/></div>
+            <div class="form-group"><label>Project</label><select class="form-control" id="tPr"><option value="">— Select —</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Assigned To</label><select class="form-control" id="tAs"><option value="">— Select Staff —</option></select></div>
+            <div class="form-group"><label>Priority</label><select class="form-control" id="tPi"><option>Low</option><option>Medium</option><option selected>High</option><option>Critical</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Due Date</label><input type="date" class="form-control" id="tD"/></div>
+            <div class="form-group"><label>Status</label><select class="form-control" id="tSt"><option value="pending">Pending</option><option value="in_progress">In Progress</option><option value="completed">Completed</option></select></div>
+          </div>
+          <button class="btn btn-grad" onclick="addTask()"><i class="bi bi-plus-lg"></i> Add Task</button>
+        </div>
+        <div class="card-grid" id="tasksGrid"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-reports">
+        <div class="form-panel">
+          <h5><i class="bi bi-clipboard-plus"></i> Daily Site Report</h5>
+          <div class="form-row">
+            <div class="form-group"><label>Date</label><input type="date" class="form-control" id="rD"/></div>
+            <div class="form-group"><label>Project</label><select class="form-control" id="rPr"><option>— Select —</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Weather</label><select class="form-control" id="rW"><option>☀️ Sunny</option><option>⛅ Cloudy</option><option>🌧️ Rainy</option><option>🌬️ Windy</option></select></div>
+            <div class="form-group"><label>Workers on Site</label><input type="number" class="form-control" id="rWk" placeholder="0"/></div>
+          </div>
+          <div class="form-group"><label>Work Done Today</label><textarea class="form-control" id="rWork" rows="2" placeholder="Describe completed work..."></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label>Issues</label><textarea class="form-control" id="rIss" rows="2" placeholder="Any problems..."></textarea></div>
+            <div class="form-group"><label>Tomorrow Plan</label><textarea class="form-control" id="rPlan" rows="2" placeholder="Planned activities..."></textarea></div>
+          </div>
+          <button class="btn btn-grad" onclick="addReport()"><i class="bi bi-clipboard-check"></i> Submit Report</button>
+        </div>
+        <div id="reportsGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleSB(){var s=document.getElementById("sidebar"),m=document.getElementById("mainWrap");s.classList.toggle("closed");if(m)m.classList.toggle("sb-closed");}
+const API='http://localhost:5000';
+let projects=[],staff=[],tasks=[],reports=[];
+document.getElementById('rD').valueAsDate=new Date();
+document.getElementById('pS').valueAsDate=new Date();
+
+function tab(btn,name){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');document.getElementById('tab-'+name).classList.add('active');
+}
+
+async function loadAll(){
+  try{
+    const[pr,st,tk,rp,sm]=await Promise.all([
+      fetch(API+'/api/field/projects').then(r=>r.json()),
+      fetch(API+'/api/field/staff').then(r=>r.json()),
+      fetch(API+'/api/field/tasks').then(r=>r.json()),
+      fetch(API+'/api/field/reports').then(r=>r.json()),
+      fetch(API+'/api/field/summary').then(r=>r.json())
+    ]);
+    projects=pr.projects||[];staff=st.staff||[];tasks=tk.tasks||[];reports=rp.reports||[];
+    if(sm.summary){const s=sm.summary;
+      document.getElementById('sP').textContent=s.total_projects;
+      document.getElementById('sS').textContent=s.total_staff;
+      document.getElementById('sT').textContent=s.total_tasks;
+      document.getElementById('sPn').textContent=s.pending;
+      document.getElementById('sIn').textContent=s.in_progress;
+      document.getElementById('sDn').textContent=s.completed;
+    }
+    render();
+  }catch(e){console.warn('offline');}
+}
+
+function render(){rProj();rStaff();rTasks();rReports();popSel();}
+
+function popSel(){
+  const po='<option value="">— None —</option>'+projects.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  ['sPr','tPr','rPr'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=po;});
+  document.getElementById('tAs').innerHTML='<option value="">— Select —</option>'+staff.map(s=>`<option value="${s.id}">${s.name} (${s.role})</option>`).join('');
+}
+
+const RE={'Site Engineer':'👷','Civil Engineer':'🏗️','Structural Engineer':'🔩','Surveyor':'📐','Foreman':'🦺','Project Manager':'📋','QC Inspector':'🔍','Safety Officer':'⛑️','Electrician':'⚡','Plumber':'🔧','Mason':'🧱','Carpenter':'🪚','Laborer':'👤'};
+const PB={'pending':'badge-yellow','in_progress':'badge-purple','completed':'badge-green'};
+const PC={'Low':'var(--txt2)','Medium':'var(--warn)','High':'var(--danger)','Critical':'var(--acc2)'};
+
+function rProj(){
+  const g=document.getElementById('projGrid');
+  if(!projects.length){g.innerHTML='<div class="empty"><i class="bi bi-folder2-open"></i><p>No projects yet.</p></div>';return;}
+  g.innerHTML=projects.map(p=>`<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px">
+      <div style="font-weight:700;color:var(--txt)">${p.name}</div><span class="badge badge-green">Active</span>
+    </div>
+    <div style="font-size:.8rem;color:var(--txt2);margin-bottom:6px">📍 ${p.location||'N/A'} · 👤 ${p.manager||'N/A'}</div>
+    <div style="font-size:.8rem;color:var(--txt3);margin-bottom:8px">${p.description||''}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:.78rem;color:var(--txt2);margin-bottom:12px">
+      <span>📅 ${p.start_date||'N/A'}</span><span>🏁 ${p.end_date||'N/A'}</span>
+      <span>💰 ${p.budget?Number(p.budget).toLocaleString()+' IQD':'N/A'}</span>
+    </div>
+    <button class="btn btn-danger btn-block btn-sm" onclick="del('projects','${p.id}')"><i class="bi bi-trash"></i> Delete</button>
+  </div>`).join('');
+}
+
+function rStaff(){
+  const g=document.getElementById('staffGrid');
+  if(!staff.length){g.innerHTML='<div class="empty"><i class="bi bi-people"></i><p>No staff yet.</p></div>';return;}
+  g.innerHTML=staff.map(s=>{
+    const pj=projects.find(p=>p.id===s.project_id);
+    return `<div class="card">
+      <div style="display:flex;gap:12px;align-items:start">
+        <div class="staff-av">${RE[s.role]||'👤'}</div>
+        <div style="flex:1">
+          <div style="font-weight:700;color:var(--txt)">${s.name}</div>
+          <span class="badge badge-blue" style="margin-top:4px">${s.role}</span>
+          <div style="font-size:.78rem;color:var(--txt2);margin-top:6px">📞 ${s.phone||'N/A'}<br>🏗️ ${pj?pj.name:'Unassigned'}<br>💰 ${s.salary?Number(s.salary).toLocaleString()+' IQD/mo':'N/A'}</div>
+        </div>
+        <span class="badge badge-${s.status==='Active'?'green':s.status==='On Leave'?'yellow':'red'}">${s.status}</span>
+      </div>
+      <button class="btn btn-danger btn-block btn-sm" style="margin-top:12px" onclick="del('staff','${s.id}')"><i class="bi bi-trash"></i> Remove</button>
+    </div>`;
+  }).join('');
+}
+
+function rTasks(){
+  const g=document.getElementById('tasksGrid');
+  if(!tasks.length){g.innerHTML='<div class="empty"><i class="bi bi-list-task"></i><p>No tasks yet.</p></div>';return;}
+  g.innerHTML=tasks.map(t=>{
+    const pj=projects.find(p=>p.id===t.project_id),mb=staff.find(s=>s.id===t.assigned_to);
+    const pct=t.status==='completed'?100:t.status==='in_progress'?50:0;
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px">
+        <div style="font-weight:700;color:var(--txt);flex:1">${t.title}</div>
+        <span class="badge ${PB[t.status]||'badge-yellow'}" style="margin-left:8px">${(t.status||'pending').replace('_',' ')}</span>
+      </div>
+      <div style="font-size:.78rem;color:var(--txt2);margin-bottom:6px">🏗️ ${pj?pj.name:'N/A'} · 👤 ${mb?mb.name:'Unassigned'}</div>
+      <div style="margin-bottom:8px"><span style="font-size:.75rem;font-weight:600;color:${PC[t.priority]||'var(--txt2)'}">⚡ ${t.priority||'Medium'}</span>${t.due_date?`<span style="font-size:.75rem;color:var(--txt3);margin-left:8px">📅 ${t.due_date}</span>`:''}</div>
+      <div class="progress-bg"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        ${t.status!=='in_progress'?`<button class="btn btn-ghost btn-sm" style="flex:1" onclick="upTask('${t.id}','in_progress')">▶ Start</button>`:''}
+        ${t.status!=='completed'?`<button class="btn btn-primary btn-sm" style="flex:1" onclick="upTask('${t.id}','completed')">✓ Done</button>`:''}
+        <button class="btn btn-danger btn-sm" onclick="del('tasks','${t.id}')"><i class="bi bi-trash"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function rReports(){
+  const g=document.getElementById('reportsGrid');
+  if(!reports.length){g.innerHTML='<div class="empty"><i class="bi bi-clipboard-data"></i><p>No reports yet.</p></div>';return;}
+  g.innerHTML=[...reports].reverse().map(r=>{
+    const pj=projects.find(p=>p.id===r.project_id);
+    return `<div class="card" style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <div style="font-weight:700;color:var(--txt)">📋 ${r.date||'N/A'}</div>
+        <span style="font-size:.75rem;color:var(--txt3)">${new Date(r.submitted_at||Date.now()).toLocaleDateString()}</span>
+      </div>
+      <div style="font-size:.8rem;color:var(--txt2);margin-bottom:8px">🏗️ ${pj?pj.name:'N/A'} · ${r.weather||''} · 👷 ${r.workers||0} workers</div>
+      <div style="font-size:.82rem;color:var(--txt2)">
+        <div style="margin-bottom:4px"><strong style="color:var(--acc3)">✅ Done:</strong> ${r.work_done||''}</div>
+        ${r.issues?`<div style="margin-bottom:4px"><strong style="color:var(--danger)">⚠️ Issues:</strong> ${r.issues}</div>`:''}
+        ${r.plan_tomorrow?`<div><strong style="color:var(--acc)">📅 Tomorrow:</strong> ${r.plan_tomorrow}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function addProject(){
+  const n=document.getElementById('pN').value.trim();if(!n)return alert('Name required');
+  const d={name:n,location:document.getElementById('pL').value,start_date:document.getElementById('pS').value,end_date:document.getElementById('pE').value,budget:document.getElementById('pB').value,manager:document.getElementById('pM').value,description:document.getElementById('pD').value};
+  try{const r=await fetch(API+'/api/field/projects',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const x=await r.json();if(x.success)projects.push(x.project);}catch(e){projects.push({...d,id:Date.now().toString(),created_at:new Date().toISOString(),status:'active'});}
+  ['pN','pL','pB','pM','pD'].forEach(id=>document.getElementById(id).value='');render();
+}
+async function addStaff(){
+  const n=document.getElementById('sN').value.trim();if(!n)return alert('Name required');
+  const d={name:n,role:document.getElementById('sR').value,phone:document.getElementById('sPh').value,project_id:document.getElementById('sPr').value,salary:document.getElementById('sSal').value,status:document.getElementById('sSt').value};
+  try{const r=await fetch(API+'/api/field/staff',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const x=await r.json();if(x.success)staff.push(x.member);}catch(e){staff.push({...d,id:Date.now().toString()});}
+  ['sN','sPh','sSal'].forEach(id=>document.getElementById(id).value='');render();
+}
+async function addTask(){
+  const t=document.getElementById('tT').value.trim();if(!t)return alert('Title required');
+  const d={title:t,project_id:document.getElementById('tPr').value,assigned_to:document.getElementById('tAs').value,priority:document.getElementById('tPi').value,due_date:document.getElementById('tD').value,status:document.getElementById('tSt').value};
+  try{const r=await fetch(API+'/api/field/tasks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const x=await r.json();if(x.success)tasks.push(x.task);}catch(e){tasks.push({...d,id:Date.now().toString(),created_at:new Date().toISOString()});}
+  ['tT','tD'].forEach(id=>document.getElementById(id).value='');render();
+}
+async function addReport(){
+  const w=document.getElementById('rWork').value.trim();if(!w)return alert('Work description required');
+  const d={date:document.getElementById('rD').value,project_id:document.getElementById('rPr').value,weather:document.getElementById('rW').value,workers:document.getElementById('rWk').value,work_done:w,issues:document.getElementById('rIss').value,plan_tomorrow:document.getElementById('rPlan').value};
+  try{const r=await fetch(API+'/api/field/reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const x=await r.json();if(x.success)reports.push(x.report);}catch(e){reports.push({...d,id:Date.now().toString(),submitted_at:new Date().toISOString()});}
+  ['rWk','rWork','rIss','rPlan'].forEach(id=>document.getElementById(id).value='');rReports();
+}
+async function upTask(id,status){
+  try{await fetch(API+'/api/field/tasks/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});}catch(e){}
+  const t=tasks.find(t=>t.id===id);if(t)t.status=status;render();
+}
+async function del(type,id){
+  if(!confirm('Delete?'))return;
+  try{await fetch(API+'/api/field/'+type+'/'+id,{method:'DELETE'});}catch(e){}
+  if(type==='projects')projects=projects.filter(p=>p.id!==id);
+  else if(type==='staff')staff=staff.filter(s=>s.id!==id);
+  else tasks=tasks.filter(t=>t.id!==id);
+  render();
+}
+loadAll();
+</script>
+</body></html>

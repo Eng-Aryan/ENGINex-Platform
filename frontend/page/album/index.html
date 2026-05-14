@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.setAttribute("data-theme",localStorage.getItem("ti-theme")||"dark");</script><!-- anti-flash -->
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Engineering Courses — ENGINex</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+<link rel="stylesheet" href="../../ti.css"/>
+<script src="../../ti.js" defer></script>
+
+<style>.main-wrap{flex:1;margin-left:240px;transition:margin-left .3s;min-height:100vh}.main-wrap.sb-closed{margin-left:62px}</style>
+</head><body>
+<div class="page-wrap"><div class="sidebar" id="sidebar">
+    <div class="sb-logo-area">
+      <img src="../../logo.png" class="sb-logo-img" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="sb-logo-name">ENGINex</span>
+    </div>
+    <div class="sb-nav">
+      <a href="../../index.html" class="sb-btn"><i class="bi bi-house-fill"></i><span>Home</span></a>
+      <a href="../../page/boq_ai/boq.html" class="sb-btn"><i class="bi bi-calculator-fill"></i><span>BOQ AI</span></a>
+      <a href="../../page/field_team/field.html" class="sb-btn"><i class="bi bi-people-fill"></i><span>Field Team</span></a>
+            <a href="../../page/job/job.html" class="sb-btn"><i class="bi bi-briefcase-fill"></i><span>Job Center</span></a>
+      <a href="../../page/library/index.html" class="sb-btn"><i class="bi bi-book-half"></i><span>Library</span></a>
+      <a href="../../page/news/news.html" class="sb-btn"><i class="bi bi-megaphone-fill"></i><span>News</span></a>
+      <a href="../../page/estate/estate.html" class="sb-btn"><i class="bi bi-buildings-fill"></i><span>Estate</span></a>
+      <a href="../../page/album/index.html" class="sb-btn active"><i class="bi bi-mortarboard-fill"></i><span>Courses</span></a>
+      <a href="../../page/club/club.html" class="sb-btn"><i class="bi bi-award-fill"></i><span>ENGINex Club</span></a>
+      <a href="../../page/materials/mat.html" class="sb-btn"><i class="bi bi-bricks"></i><span>Materials</span></a>
+      <a href="../../page/calculator/calc.html" class="sb-btn"><i class="bi bi-calculator"></i><span>Calculator</span></a>
+      <a href="../../page/contact/contact.html" class="sb-btn"><i class="bi bi-envelope-fill"></i><span>Contact</span></a>
+      <a href="../../page/profile/profile.html" class="sb-btn"><i class="bi bi-person-circle"></i><span>My Profile</span></a>
+    </div>
+    <div class="sb-footer">
+      <button class="sb-theme-btn" onclick="TI_toggleTheme()">
+        <i class="bi bi-moon-fill"></i><span> Dark Mode</span>
+      </button>
+      <div class="sb-footer-txt">ENGINex Platform</div>
+    </div>
+  </div>
+  <div class="main-wrap" id="mainWrap" id="mainWrap"><div class="topbar" id="topbar">
+      <button class="tog-btn" onclick="toggleSB()"><i class="bi bi-list"></i></button>
+      <img src="../../logo.png" class="tb-logo" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="tb-title">🎓 Engineering Courses</span><span class="tb-badge">Professional Development</span>
+      <div class="tb-right">
+        
+        <button class="tb-theme-btn" id="topbarThemeBtn" onclick="TI_toggleTheme()">
+          <i class="bi bi-moon-fill" id="topbarThemeIcon"></i>
+          <span id="topbarThemeLabel"> Dark Mode</span>
+        </button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="hero" style="background:linear-gradient(135deg,#3b1f6e,#7c3aed)">
+        <h1>Engineering Courses</h1>
+        <p>Professional development for construction engineers. Learn at your own pace with certified instructors.</p>
+      </div>
+      <div class="card-grid"><div class="img-card" onclick="showCourse(0)" style="cursor:pointer">
+  <img src="image/20251118_004627.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <span class="badge badge-blue">Beginner</span>
+      <span class="badge badge-yellow">8 Weeks</span>
+    </div>
+    <div class="img-card-title">BOQ Mastery Course</div>
+    <p class="img-card-sub" style="margin:6px 0 12px">Complete Bills of Quantities for residential and commercial projects from scratch.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:700;color:var(--acc3);font-size:.9rem">Free for Club Members</div>
+      <button class="btn btn-grad btn-sm" onclick="event.stopPropagation();showCourse(0)">Enroll Now</button>
+    </div>
+  </div>
+</div><div class="img-card" onclick="showCourse(1)" style="cursor:pointer">
+  <img src="image/20251118_004859.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <span class="badge badge-purple">Intermediate</span>
+      <span class="badge badge-yellow">12 Weeks</span>
+    </div>
+    <div class="img-card-title">Structural Engineering Fundamentals</div>
+    <p class="img-card-sub" style="margin:6px 0 12px">Concrete (ACI 318), steel connections (AISC 360), and foundation engineering.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:700;color:var(--acc3);font-size:.9rem">180,000 IQD</div>
+      <button class="btn btn-grad btn-sm" onclick="event.stopPropagation();showCourse(1)">Enroll Now</button>
+    </div>
+  </div>
+</div><div class="img-card" onclick="showCourse(2)" style="cursor:pointer">
+  <img src="image/20251118_004627.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <span class="badge badge-green">Beginner</span>
+      <span class="badge badge-yellow">4 Weeks</span>
+    </div>
+    <div class="img-card-title">AutoCAD for Engineers</div>
+    <p class="img-card-sub" style="margin:6px 0 12px">2D/3D drawing, annotation, plotting, and working with structural drawings.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:700;color:var(--acc3);font-size:.9rem">80,000 IQD</div>
+      <button class="btn btn-grad btn-sm" onclick="event.stopPropagation();showCourse(2)">Enroll Now</button>
+    </div>
+  </div>
+</div><div class="img-card" onclick="showCourse(3)" style="cursor:pointer">
+  <img src="image/20251118_004859.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <span class="badge badge-yellow">All Levels</span>
+      <span class="badge badge-yellow">6 Weeks</span>
+    </div>
+    <div class="img-card-title">Construction Project Management</div>
+    <p class="img-card-sub" style="margin:6px 0 12px">Planning, scheduling, cost control, and site management for construction projects.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:700;color:var(--acc3);font-size:.9rem">120,000 IQD</div>
+      <button class="btn btn-grad btn-sm" onclick="event.stopPropagation();showCourse(3)">Enroll Now</button>
+    </div>
+  </div>
+</div><div class="img-card" onclick="showCourse(4)" style="cursor:pointer">
+  <img src="image/20251118_004627.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <span class="badge badge-blue">Intermediate</span>
+      <span class="badge badge-yellow">8 Weeks</span>
+    </div>
+    <div class="img-card-title">BIM with Revit</div>
+    <p class="img-card-sub" style="margin:6px 0 12px">Architectural, structural, and MEP BIM coordination using Autodesk Revit.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:700;color:var(--acc3);font-size:.9rem">200,000 IQD</div>
+      <button class="btn btn-grad btn-sm" onclick="event.stopPropagation();showCourse(4)">Enroll Now</button>
+    </div>
+  </div>
+</div><div class="img-card" onclick="showCourse(5)" style="cursor:pointer">
+  <img src="image/20251118_004859.jpg" onerror="this.style.height='40px'"/>
+  <div class="img-card-body">
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <span class="badge badge-green">All Levels</span>
+      <span class="badge badge-yellow">3 Weeks</span>
+    </div>
+    <div class="img-card-title">Site Safety & QC</div>
+    <p class="img-card-sub" style="margin:6px 0 12px">Construction safety management, QC inspection, testing, and reporting.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:700;color:var(--acc3);font-size:.9rem">60,000 IQD</div>
+      <button class="btn btn-grad btn-sm" onclick="event.stopPropagation();showCourse(5)">Enroll Now</button>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="detailModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(4px)" onclick="if(event.target===this)closeModal()">
+  <div style="background:var(--card);border:1px solid var(--brd);border-radius:16px;width:92%;max-width:700px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.6)">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;background:var(--bg3);border-radius:16px 16px 0 0;flex-shrink:0">
+      <div id="modalTitle" style="font-weight:700;color:var(--txt);font-size:1.05rem"></div>
+      <button onclick="closeModal()" style="background:var(--bg);border:1px solid var(--brd);color:var(--txt2);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:14px">✕ Close</button>
+    </div>
+    <div id="modalBody" style="flex:1;overflow-y:auto;padding:24px;color:var(--txt2);line-height:1.8;font-size:14px"></div>
+  </div>
+</div>
+<script>
+function openModal(title, body) {
+  document.getElementById("modalTitle").innerHTML = title;
+  document.getElementById("modalBody").innerHTML = body;
+  var m = document.getElementById("detailModal");
+  m.style.display = "flex";
+}
+function closeModal() {
+  document.getElementById("detailModal").style.display = "none";
+}
+</script>
+<script>
+function toggleSB() {
+  var s = document.getElementById("sidebar");
+  var m = document.getElementById("mainWrap");
+  s.classList.toggle("closed");
+  if (m) m.classList.toggle("sb-closed");
+}
+</script>
+<script>
+var COURSES_DATA = [
+  { title:`BOQ Mastery Course`, dur:`8 Weeks`, level:`Beginner`, price:`Free for Club Members`, full:`<p>A comprehensive 8-week course covering all aspects of BOQ preparation for construction projects in Iraq and Kurdistan.</p>
+<p><strong style="color:var(--txt)">What you will learn:</strong></p>
+<ul style="margin:8px 0 8px 20px;line-height:2">
+  <li>Site clearing and earthwork quantities</li><li>Reinforced concrete (foundation, columns, slabs, beams)</li>
+  <li>Steel reinforcement weight calculation</li><li>Block walls, plastering, tiling</li>
+  <li>Waterproofing, painting, skirting</li><li>Using Excel for BOQ automation</li>
+  <li>Reading engineering drawings</li><li>Iraqi engineering standards</li>
+</ul>
+<p><strong style="color:var(--txt)">Schedule:</strong> Weekday evenings 6–9 PM or weekend mornings 9 AM–1 PM.</p>` },
+  { title:`Structural Engineering Fundamentals`, dur:`12 Weeks`, level:`Intermediate`, price:`180,000 IQD`, full:`<p>Deep dive into structural engineering theory and practice for practicing engineers.</p>
+<p><strong style="color:var(--txt)">Topics:</strong></p>
+<ul style="margin:8px 0 8px 20px;line-height:2">
+  <li>Structural analysis methods (manual + software)</li><li>Flexural and shear design (ACI 318-19)</li>
+  <li>Column and wall design</li><li>Foundation design (spread, raft, piles)</li>
+  <li>Steel connection design (AISC 360)</li><li>Seismic design fundamentals</li>
+  <li>ETABS and SAP2000 practical sessions</li>
+</ul>` },
+  { title:`AutoCAD for Engineers`, dur:`4 Weeks`, level:`Beginner`, price:`80,000 IQD`, full:`<p>Practical AutoCAD skills for civil and structural engineers.</p>
+<ul style="margin:8px 0 8px 20px;line-height:2">
+  <li>Interface and basic commands</li><li>Drawing floor plans and sections</li>
+  <li>Dimensioning and annotation</li><li>Layers, blocks, and attributes</li>
+  <li>Plotting and PDF output</li><li>Working with DWG files from consultants</li>
+</ul>` },
+  { title:`Construction Project Management`, dur:`6 Weeks`, level:`All Levels`, price:`120,000 IQD`, full:`<p>Essential PM skills for engineers managing construction projects.</p>
+<ul style="margin:8px 0 8px 20px;line-height:2">
+  <li>Project planning and work breakdown structure</li><li>Scheduling with MS Project / Primavera</li>
+  <li>Cost estimation and budgeting</li><li>Site supervision and quality control</li>
+  <li>Contract management (FIDIC basics)</li><li>Health and safety management</li>
+  <li>Progress reporting and claims</li>
+</ul>` },
+  { title:`BIM with Revit`, dur:`8 Weeks`, level:`Intermediate`, price:`200,000 IQD`, full:`<p>Industry-standard BIM skills using Autodesk Revit for multi-discipline coordination.</p>
+<ul style="margin:8px 0 8px 20px;line-height:2">
+  <li>Revit fundamentals and interface</li><li>Structural modelling (beams, columns, foundations)</li>
+  <li>Architectural model creation</li><li>MEP systems modelling</li>
+  <li>Clash detection with Navisworks</li><li>Quantity extraction from Revit</li>
+  <li>BIM collaboration workflows</li>
+</ul>` },
+  { title:`Site Safety & QC`, dur:`3 Weeks`, level:`All Levels`, price:`60,000 IQD`, full:`<p>Essential safety and quality knowledge for site engineers and supervisors.</p>
+<ul style="margin:8px 0 8px 20px;line-height:2">
+  <li>Kurdish and Iraqi construction safety regulations</li><li>Hazard identification and risk assessment</li>
+  <li>Concrete testing (slump, cube, core)</li><li>Soil compaction testing (sand replacement)</li>
+  <li>Quality control checklists</li><li>Non-conformance reports (NCR)</li>
+  <li>Site inspection techniques</li>
+</ul>` },
+];
+
+function showCourse(i) {
+  var d = COURSES_DATA[i];
+  openModal('🎓 ' + d.title,
+    '<div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">' +
+    '<span class="badge badge-blue">' + d.level + '</span>' +
+    '<span class="badge badge-yellow">' + d.dur + '</span>' +
+    '<span style="font-weight:800;color:var(--acc3)">' + d.price + '</span>' +
+    '</div>' + d.full +
+    '<div style="margin-top:16px;padding:14px;background:var(--bg3);border-radius:8px">' +
+    '<div style="font-weight:600;color:var(--txt);margin-bottom:6px">📍 ENGINex Training Centre, Sulaymaniyah</div>' +
+    '<div style="color:var(--txt2);font-size:.85rem">Register: <strong>info@enginex.platform</strong> or visit ENGINex Club portal</div>' +
+    '</div>' +
+    '<button class="btn btn-grad" style="margin-top:14px" onclick="closeModal()"><i class="bi bi-check-circle"></i> Register Interest</button>'
+  );
+}
+</script>
+</body></html>

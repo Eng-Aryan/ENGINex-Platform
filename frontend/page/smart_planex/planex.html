@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.setAttribute("data-theme",localStorage.getItem("ti-theme")||"dark");</script><!-- anti-flash -->
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Smart Planex — TI Platform</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../../ti.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;min-height:100vh}
+.app{display:flex;min-height:100vh}
+/* Sidebar */
+.sidebar{width:240px;background:var(--nav);border-right:1px solid var(--brd);display:flex;flex-direction:column;padding:1rem 0.6rem;position:fixed;top:0;left:0;height:100vh;z-index:200;overflow:hidden;transition:width 0.3s}
+.sidebar.closed{width:60px}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0.5rem 0.6rem 1rem;border-bottom:1px solid var(--brd);margin-bottom:0.5rem}
+.sidebar-logo .ico{width:34px;height:34px;background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.sidebar-logo .txt{font-weight:700;font-size:1rem;color:var(--txt);white-space:nowrap;transition:opacity 0.3s}
+.sidebar.closed .txt{opacity:0;width:0;overflow:hidden}
+.nav-group{margin-bottom:0.3rem;margin-top:0.6rem}
+.nav-group-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--txt3);padding:0 0.6rem;margin-bottom:0.2rem;white-space:nowrap;transition:opacity 0.3s}
+.sidebar.closed .nav-group-title{opacity:0}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:0.55rem 0.7rem;border:none;background:transparent;color:var(--txt2);border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;text-align:left;margin-bottom:2px;text-decoration:none;transition:all 0.2s}
+.nav-btn i{font-size:17px;flex-shrink:0;width:20px;text-align:center}
+.nav-btn:hover{background:var(--bg3);color:var(--txt)}
+.nav-btn.active{background:linear-gradient(135deg,rgba(59,130,246,0.2),rgba(99,102,241,0.15));color:var(--acc);border-left:3px solid var(--acc);padding-left:calc(0.7rem - 3px)}
+.sidebar.closed .nav-btn{justify-content:center;padding:0.55rem;border-left:none!important;padding-left:0.55rem!important}
+.sidebar.closed .nav-btn span{display:none}
+.sfooter{margin-top:auto;border-top:1px solid var(--brd);padding-top:0.8rem}
+.theme-btn{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border:1px solid var(--brd);color:var(--txt2);border-radius:8px;padding:0.55rem 0.7rem;cursor:pointer;font-size:13px;transition:all 0.2s}
+.theme-btn:hover{background:var(--bg3);color:var(--txt)}
+.theme-btn i{font-size:16px;flex-shrink:0}
+.sidebar.closed .theme-btn span{display:none}
+.sidebar.closed .theme-btn{justify-content:center;padding:0.55rem}
+/* Toggle btn */
+.tog{position:fixed;top:12px;left:12px;z-index:300;background:var(--card);border:1px solid var(--brd);color:var(--txt);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;transition:all 0.2s;box-shadow:var(--shd2)}
+.tog:hover{background:var(--bg3)}
+/* Main */
+.main{flex:1;margin-left:240px;display:flex;flex-direction:column;min-height:100vh;transition:margin-left 0.3s}
+.sidebar.closed~.main{margin-left:60px}
+/* Topbar */
+.topbar{height:60px;background:var(--nav);border-bottom:1px solid var(--brd);display:flex;align-items:center;padding:0 1.2rem 0 60px;gap:10px;position:sticky;top:0;z-index:100;box-shadow:var(--shd2)}
+.topbar-title{font-size:1.05rem;font-weight:600;color:var(--txt);flex:1}
+.topbar-badge{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600}
+.home-btn{background:var(--card);border:1px solid var(--brd);color:var(--txt2);border-radius:8px;padding:6px 14px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;text-decoration:none;transition:all 0.2s}
+.home-btn:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+/* Content */
+.content{padding:1.5rem;max-width:1400px;margin:0 auto;width:100%}
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:16px;padding:1.8rem 2rem;margin-bottom:2rem;text-align:center;color:#fff}
+.hero h1{font-size:1.8rem;margin-bottom:0.3rem}
+.hero p{opacity:.85;margin:0}
+/* Book grid */
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-bottom:2rem}
+.book-card{background:var(--card);border:1px solid var(--brd);border-radius:16px;overflow:hidden;transition:all 0.3s;cursor:pointer}
+.book-card:hover{border-color:var(--acc);transform:translateY(-4px);box-shadow:0 8px 30px var(--glow)}
+.book-cover{height:180px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative}
+.bc1{background:linear-gradient(135deg,#1e3a5f,#2563eb)}
+.bc2{background:linear-gradient(135deg,#3b1f6e,#7c3aed)}
+.bc3{background:linear-gradient(135deg,#064e3b,#059669)}
+.book-info{padding:1.2rem}
+.book-title{font-weight:700;color:var(--txt);margin-bottom:4px;font-size:.95rem}
+.book-author{font-size:12px;color:var(--txt3);margin-bottom:.8rem}
+.book-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.8rem}
+.tag{background:var(--bg3);border:1px solid var(--brd);color:var(--txt2);padding:2px 8px;border-radius:20px;font-size:11px}
+.book-desc{font-size:13px;color:var(--txt2);margin-bottom:1rem;line-height:1.5}
+.book-actions{display:flex;gap:8px}
+.btn-read{flex:1;background:linear-gradient(135deg,var(--acc),var(--acc2));border:none;color:#fff;border-radius:8px;padding:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s}
+.btn-read:hover{opacity:.85}
+.btn-ask{flex:1;background:var(--card2);border:1px solid var(--brd);color:var(--txt2);border-radius:8px;padding:8px;font-size:13px;cursor:pointer;transition:all 0.2s}
+.btn-ask:hover{background:var(--bg3);color:var(--txt)}
+/* AI Chat panel */
+.ai-panel{background:var(--card);border:1px solid var(--brd);border-radius:16px;overflow:hidden;margin-bottom:2rem}
+.ai-panel-head{background:var(--card2);border-bottom:1px solid var(--brd);padding:1rem 1.2rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ai-panel-title{font-weight:600;color:var(--txt);font-size:1rem}
+.ai-panel-sub{font-size:12px;color:var(--txt3)}
+.quick-ask{background:var(--card);border:1px solid var(--brd);color:var(--txt2);border-radius:20px;padding:5px 12px;font-size:12px;cursor:pointer;transition:all 0.2s}
+.quick-ask:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ai-chat{height:340px;overflow-y:auto;padding:1.2rem;display:flex;flex-direction:column;gap:.8rem}
+.ai-msg{display:flex;gap:8px;animation:fadeUp .3s ease}
+.ai-msg.user{flex-direction:row-reverse}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.ai-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ai-bubble{max-width:82%;padding:.7rem 1rem;border-radius:12px;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.ai-msg.bot .ai-bubble{background:var(--card2);border:1px solid var(--brd);color:var(--txt)}
+.ai-msg.user .ai-bubble{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;border-radius:12px 12px 4px 12px}
+.ai-inp-row{display:flex;gap:8px;padding:.8rem 1rem;border-top:1px solid var(--brd);background:var(--card2)}
+.ai-inp-row input{flex:1;background:var(--inp);border:1px solid var(--brd);color:var(--txt);border-radius:8px;padding:9px 13px;font-size:14px;outline:none;font-family:inherit}
+.ai-inp-row input:focus{border-color:var(--acc)}
+.ai-inp-row input::placeholder{color:var(--txt3)}
+.send-btn{background:linear-gradient(135deg,var(--acc),var(--acc2));border:none;color:#fff;border-radius:8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:all .2s;flex-shrink:0}
+.send-btn:hover{opacity:.85}
+/* Typing */
+.dot{width:7px;height:7px;background:var(--txt3);border-radius:50%;display:inline-block;animation:bounce 1.2s infinite}
+.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+/* Book modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--card);border:1px solid var(--brd);border-radius:16px;width:92%;max-width:860px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal-head{padding:1rem 1.3rem;border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;background:var(--card2);border-radius:16px 16px 0 0;flex-shrink:0}
+.modal-head-title{font-weight:700;color:var(--txt);font-size:1rem}
+.modal-close{background:var(--bg3);border:1px solid var(--brd);color:var(--txt);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:14px;transition:all .2s}
+.modal-close:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.modal-body{flex:1;overflow-y:auto;padding:1.5rem 2rem;color:var(--txt2);line-height:1.85;font-size:14px}
+.modal-body h2{color:var(--txt);font-size:1.3rem;margin:1.5rem 0 0.6rem;padding-bottom:.4rem;border-bottom:1px solid var(--brd)}
+.modal-body h3{color:var(--txt);font-size:1.1rem;margin:1.2rem 0 .4rem}
+.modal-body h4{color:var(--acc);font-size:.95rem;margin:.8rem 0 .3rem}
+.modal-body p{margin-bottom:.8rem}
+.modal-body code{background:var(--inp);color:var(--acc);padding:2px 7px;border-radius:5px;font-family:monospace;font-size:13px}
+.modal-body ul, .modal-body ol{margin:.5rem 0 .5rem 1.5rem}
+.modal-body li{margin-bottom:.3rem}
+.modal-body table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:13px}
+.modal-body th{background:var(--card2);color:var(--txt);padding:9px 12px;text-align:left;border:1px solid var(--brd);font-weight:600}
+.modal-body td{padding:8px 12px;border:1px solid var(--brd);color:var(--txt2)}
+.modal-body tr:nth-child(even) td{background:var(--card2)}
+.modal-body strong{color:var(--txt);font-weight:600}
+.modal-footer{padding:.8rem 1.3rem;border-top:1px solid var(--brd);background:var(--card2);border-radius:0 0 16px 16px;display:flex;justify-content:flex-end;gap:.5rem;flex-shrink:0}
+</style>
+<script src="../../ti.js" defer></script>
+<style>.welcome-logo{width:90px;height:90px;border-radius:22px;object-fit:cover;margin-bottom:18px;box-shadow:0 0 40px var(--glow);border:2px solid var(--acc)}.msg-av{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);flex-shrink:0}</style>
+</head>
+<body>
+<button class="tog" onclick="document.getElementById('sidebar').classList.toggle('closed')"><i class="bi bi-list"></i></button>
+
+<div class="app">
+<nav class="sidebar" id="sidebar">
+  <div class="sb-logo-area">
+    <img src="../../logo.png" class="sb-logo-img" alt="ENGINex" onerror="this.style.display='none'"/>
+    <span class="sb-logo-name">ENGINex</span>
+  </div>
+  <div class="sb-nav">
+    <a class="sb-btn" href="../../index.html"><i class="bi bi-house-fill"></i><span>Home</span></a>
+    <a class="sb-btn" href="../boq_ai/boq.html"><i class="bi bi-calculator-fill"></i><span>BOQ AI</span></a>
+    <a class="sb-btn" href="../field_team/field.html"><i class="bi bi-people-fill"></i><span>Field Team</span></a>
+        <a class="sb-btn" href="../job/job.html"><i class="bi bi-briefcase-fill"></i><span>Job Center</span></a>
+    <a class="sb-btn" href="../library/index.html"><i class="bi bi-book-half"></i><span>Library</span></a>
+    <a class="sb-btn" href="../news/news.html"><i class="bi bi-megaphone-fill"></i><span>News</span></a>
+    <a class="sb-btn" href="../estate/estate.html"><i class="bi bi-buildings-fill"></i><span>Estate</span></a>
+    <a class="sb-btn" href="../album/index.html"><i class="bi bi-mortarboard-fill"></i><span>Courses</span></a>
+    <a class="sb-btn" href="../club/club.html"><i class="bi bi-award-fill"></i><span>ENGINex Club</span></a>
+    <a class="sb-btn" href="../materials/mat.html"><i class="bi bi-bricks"></i><span>Materials</span></a>
+    <a class="sb-btn" href="../calculator/calc.html"><i class="bi bi-calculator"></i><span>Calculator</span></a>
+    <a class="sb-btn" href="../contact/contact.html"><i class="bi bi-envelope-fill"></i><span>Contact</span></a>
+    <a class="sb-btn" href="../profile/profile.html"><i class="bi bi-person-circle"></i><span>My Profile</span></a>
+  </div>
+  <div class="sb-footer">
+    <button class="sb-theme-btn" onclick="TI_toggleTheme()"><i class="bi bi-moon-fill"></i><span> Dark Mode</span></button>
+    <div class="sb-footer-txt">TI Platform v5</div>
+  </div>
+</nav>
+
+<div class="main">
+  <div class="topbar" id="topbar">
+    <div class="topbar-title">📚 Smart Planex — Engineering Library</div>
+    <span class="topbar-badge">3 Books + AI</span>
+    <button class="tb-theme-btn" id="topbarThemeBtn" onclick="TI_toggleTheme()" style="background:transparent;border:1px solid #334155;color:#e2e8f0;border-radius:8px;padding:5px 12px;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:13px">
+      <i class="bi bi-moon-fill" id="topbarThemeIcon"></i>
+      <span id="topbarThemeLabel"> Dark Mode</span>
+    </button>
+    <a href="../../index.html" class="home-btn"><i class="bi bi-house"></i> Home</a>
+  </div>
+  <div class="content">
+    <div class="hero">
+      <div style="font-size:2.5rem;margin-bottom:.5rem">📚</div>
+      <h1>Smart Planex</h1>
+      <p>3 essential engineering books with full text + AI-powered Q&A</p>
+    </div>
+
+    <!-- Books -->
+    <div class="books">
+      <div class="book-card">
+        <div class="book-cover bc1">📖</div>
+        <div class="book-info">
+          <div class="book-title">BOQ Engineering Booklet</div>
+          <div class="book-author">Rosa Jawhar Ramazan & Nishan Bahman M. Salih</div>
+          <div class="book-tags"><span class="tag">BOQ</span><span class="tag">Quantities</span><span class="tag">Kurdish</span><span class="tag">Iraqi Standards</span></div>
+          <div class="book-desc">Comprehensive guide for calculating quantities of all building elements — foundations, columns, slabs, walls, finishes — based on Iraqi engineering standards.</div>
+          <div class="book-actions">
+            <button class="btn-read" onclick="openBook('boq')"><i class="bi bi-book-open"></i> Read Full Book</button>
+            <button class="btn-ask" onclick="askAI('Explain BOQ calculation formulas for foundation and column')"><i class="bi bi-robot"></i> Ask AI</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-cover bc2">🏗️</div>
+        <div class="book-info">
+          <div class="book-title">200 Q&A on Practical Civil Engineering Works</div>
+          <div class="book-author">Vincent T. H. Chu</div>
+          <div class="book-tags"><span class="tag">Civil Eng</span><span class="tag">200 Q&A</span><span class="tag">Bridge</span><span class="tag">Foundation</span></div>
+          <div class="book-desc">200 practical questions and answers covering bridge works, concrete structures, drainage, earthworks, piers, roadworks, piles and foundations.</div>
+          <div class="book-actions">
+            <button class="btn-read" onclick="openBook('qa200')"><i class="bi bi-book-open"></i> Read Full Book</button>
+            <button class="btn-ask" onclick="askAI('Explain prestressing in bridges from 200 Q&A civil engineering book')"><i class="bi bi-robot"></i> Ask AI</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-cover bc3">🏢</div>
+        <div class="book-info">
+          <div class="book-title">International Building Code 2021</div>
+          <div class="book-author">International Code Council (ICC)</div>
+          <div class="book-tags"><span class="tag">IBC 2021</span><span class="tag">Building Code</span><span class="tag">Structural</span><span class="tag">Safety</span></div>
+          <div class="book-desc">Minimum regulations for building systems using prescriptive and performance-related provisions for safety and welfare.</div>
+          <div class="book-actions">
+            <button class="btn-read" onclick="openBook('ibc')"><i class="bi bi-book-open"></i> Read Full Book</button>
+            <button class="btn-ask" onclick="askAI('Explain IBC 2021 occupancy classifications and construction types')"><i class="bi bi-robot"></i> Ask AI</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Panel -->
+    <div class="ai-panel">
+      <div class="ai-panel-head">
+        <div style="font-size:1.4rem">🤖</div>
+        <div><div class="ai-panel-title">Smart Planex AI</div><div class="ai-panel-sub">Ask about any of the 3 books</div></div>
+        <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+          <button class="quick-ask" onclick="askAI('What is BOQ and how to calculate foundation volume step by step?')">Foundation BOQ</button>
+          <button class="quick-ask" onclick="askAI('Explain pile types and negative skin friction from 200 Q&A book')">Pile Types</button>
+          <button class="quick-ask" onclick="askAI('What are IBC 2021 occupancy groups and construction types?')">IBC Occupancy</button>
+          <button class="quick-ask" onclick="askAI('How to calculate steel rebar weight for Ø16mm bars?')">Rebar Weight</button>
+        </div>
+      </div>
+      <div class="ai-chat" id="aiChat">
+        <div class="ai-msg bot">
+          <img src="../../logo.png" class="msg-av" alt="ENGINex" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);flex-shrink:0" onerror="this.style.display='none'"/>
+          <div class="ai-bubble">Hello! I'm Smart Planex AI — I know all 3 books in detail:<br><br>📖 <strong>BOQ Booklet</strong> — quantity calculations (foundation, column, slab, steel, tile, plaster...)<br>🏗️ <strong>200 Q&A Civil Engineering</strong> — bridge, piles, concrete, roadworks...<br>🏢 <strong>IBC 2021</strong> — occupancy, construction types, fire protection, egress...<br><br>Ask me anything!</div>
+        </div>
+      </div>
+      <div class="ai-inp-row">
+        <input id="aiInp" placeholder="Ask about BOQ formulas, civil engineering, building codes..." onkeydown="if(event.key==='Enter')aiSend()"/>
+        <button class="send-btn" onclick="aiSend()"><i class="bi bi-send-fill"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Book Modal -->
+<div class="modal-overlay" id="bookModal" onclick="if(event.target===this)closeBook()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-head-title" id="bookTitle">Book</div>
+      <button class="modal-close" onclick="closeBook()">✕ Close</button>
+    </div>
+    <div class="modal-body" id="bookBody"></div>
+    <div class="modal-footer">
+      <button class="modal-close" onclick="closeBook()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:5000';
+
+// ── Theme sync ────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function(){
+  const t = localStorage.getItem('ti-theme')||'dark';
+  const icon = document.getElementById('themeIcon');
+  const lbl  = document.getElementById('themeLabel');
+  if(t==='light'){
+    if(icon){icon.className='bi bi-sun-fill';}
+    if(lbl){lbl.textContent='Light Mode';}
+  }
+});
+
+// ── Book content ──────────────────────────────────────────
+const BOOKS = {
+  boq: {
+    title: '📖 BOQ Engineering Booklet — Full Content',
+    html: `
+<h2>Introduction</h2>
+<p>This booklet provides essential information for calculating required quantities of all building components, based on <strong>Iraqi Engineering Standards</strong> used in Iraq and the Kurdistan Region. It simplifies quantity estimation for engineers and students.</p>
+
+<h2>Chapter 1: Earthwork Calculations</h2>
+<h3>1.1 Site Clearing</h3>
+<p>Site clearing is the initial phase — removing vegetation, trees, stumps, and roots before construction begins.</p>
+<ul>
+  <li>Measured in <strong>m²</strong></li>
+  <li>Trees with diameter &gt;600mm or height &gt;1m: counted individually</li>
+  <li>All others: measured as area in m²</li>
+</ul>
+
+<h3>1.2 Earthwork / Excavation</h3>
+<p>Unit of measurement: <strong>Volume (m³)</strong></p>
+<p><code>Volume (m³) = Length (m) × Width (m) × Depth (m)</code></p>
+<p><code>Rectangular Area (m²) = Length × Width</code></p>
+<p>Note: Quantities are measured to actual dimensions of the sub-structure including working space.</p>
+
+<h2>Chapter 2: Reinforced Concrete Calculations</h2>
+<h3>2.1 Pile Concrete</h3>
+<p>Unit: <strong>Length (m)</strong></p>
+<p><code>Total Pile Length = Pile Length (m) × Number of Piles</code></p>
+<p>Different pile types have different individual lengths.</p>
+
+<h3>2.2 Lean (Blinding) Concrete</h3>
+<p>Unit: <strong>Area (m²)</strong></p>
+<p><code>Area = Horizontal Length × Width</code></p>
+<p>⚠️ If pile caps exist, deduct: <code>Pile cap area = π × d² / 4</code></p>
+
+<h3>2.3 Foundation</h3>
+<p>Unit: <strong>Volume (m³)</strong></p>
+<p><code>Foundation Volume = Length × Width × Thickness</code></p>
+<p>Deduct openings (manholes, ducts) from the area.</p>
+
+<h3>2.4 Column (Pile)</h3>
+<p>Unit: <strong>Volume (m³)</strong></p>
+<p><code>Column Volume = Length × Width × Height × Number of Columns</code></p>
+<p>Measured from base of column to underside of slab/beam.</p>
+
+<h3>2.5 Slab / Roof</h3>
+<p>Unit: <strong>Volume (m³)</strong></p>
+<p><code>Slab Volume = (Horizontal Length × Width − Opening Area) × Thickness</code></p>
+<p>Deduct openings for stairs, lift shafts, ducts.</p>
+
+<h3>2.6 Shear Wall (Concrete Wall)</h3>
+<p>Unit: <strong>Volume (m³)</strong></p>
+<p><code>Wall Volume = Length × Width × Thickness</code></p>
+<p>Deduct window and door openings.</p>
+
+<h3>2.7 Beam</h3>
+<p>Unit: <strong>Volume (m³)</strong></p>
+<p><code>Beam Volume = Cross-section Width × Depth × Length</code></p>
+
+<h3>2.8 Lintel</h3>
+<p>Unit: <strong>Volume (m³)</strong></p>
+<p><code>Lintel Volume = Width × Depth × Length</code></p>
+
+<h3>2.9 Staircase</h3>
+<p><code>Volume per step = Width × Riser height × (Tread / 2)</code></p>
+
+<h2>Chapter 3: Steel Reinforcement</h2>
+<h3>3.1 Rebar Weight Calculation</h3>
+<p>Unit: <strong>Weight (kg)</strong></p>
+<p><code>Steel Weight (kg) = Total Length (m) × Unit Weight (kg/m)</code></p>
+<table>
+  <tr><th>Bar Diameter</th><th>Unit Weight (kg/m)</th><th>Weight per 6m bar</th></tr>
+  <tr><td>Ø8mm</td><td>0.395</td><td>2.37 kg</td></tr>
+  <tr><td>Ø10mm</td><td>0.617</td><td>3.70 kg</td></tr>
+  <tr><td>Ø12mm</td><td>0.888</td><td>5.33 kg</td></tr>
+  <tr><td>Ø16mm</td><td>1.578</td><td>9.47 kg</td></tr>
+  <tr><td>Ø20mm</td><td>2.466</td><td>14.80 kg</td></tr>
+  <tr><td>Ø25mm</td><td>3.854</td><td>23.12 kg</td></tr>
+  <tr><td>Ø32mm</td><td>6.313</td><td>37.88 kg</td></tr>
+</table>
+
+<h2>Chapter 4: Block & Finishing Works</h2>
+<h3>4.1 Block Wall</h3>
+<p>Unit: <strong>Area (m²)</strong></p>
+<p><code>Block Area = Wall Length × Wall Height − Door/Window Openings</code></p>
+<p>Number of blocks = Area ÷ (block size including mortar joint)</p>
+<p>Standard block: 40×20cm (including 1cm mortar) = 0.08 m² each</p>
+
+<h3>4.2 Knauf / Ceiling (Plasterboard)</h3>
+<p>Unit: <strong>Area (m²)</strong></p>
+<p><code>Ceiling Area = Room Length × Room Width</code></p>
+
+<h3>4.3 Tile / Flooring</h3>
+<p>Unit: <strong>Area (m²)</strong></p>
+<p><code>Tile Area = Floor or wall area to be tiled</code></p>
+<p>Add 10% for cutting waste.</p>
+
+<h3>4.4 Plaster — Walls</h3>
+<p>Unit: <strong>Area (m²)</strong></p>
+<p><code>Plaster Area = Wall Perimeter × Height − Door/Window Openings</code></p>
+
+<h3>4.5 Plaster — Staircase</h3>
+<p><code>Area = (Tread + Riser) × Width × Number of Steps</code></p>
+
+<h3>4.6 Marble / Flooring</h3>
+<p><code>Area (m²) = Room floor area</code></p>
+
+<h3>4.7 Window</h3>
+<p>Measured by <strong>count (number)</strong> and <strong>area (m²)</strong>.</p>
+
+<h3>4.8 Door</h3>
+<p>Measured by <strong>count (number)</strong> and <strong>area (m²)</strong>.</p>
+
+<h3>4.9 Waterproofing / Insulation</h3>
+<p><code>Area (m²) = Surface area to be treated</code></p>
+
+<h3>4.10 Skirting</h3>
+<p><code>Length (m) = Room perimeter</code></p>
+
+<h3>4.11 Paint</h3>
+<p><code>Area (m²) = Wall or ceiling area × number of coats factor</code></p>
+<p>Coverage: typically 10 m² per litre per coat. 2 coats standard.</p>
+`
+  },
+  qa200: {
+    title: '🏗️ 200 Q&A on Practical Civil Engineering Works — Full Content',
+    html: `
+<h2>Author: Vincent T. H. Chu — Preface</h2>
+<p>This book provides practical Q&A for graduate engineers and practicing professionals. It focuses on the <em>reasons behind</em> current civil engineering practices, helping engineers develop understanding beyond rote application of codes.</p>
+
+<h2>Chapter 1: Bridge Works (Q1–Q26)</h2>
+<h4>Q1. When to use one-end vs both-ends prestress jacking?</h4>
+<p>At one-end jacking, frictional losses decrease the prestress force along the tendon. For short tendons or gentle curvature, one-end is sufficient. For long tendons with significant curvature, both-end jacking compensates for frictional and wobble losses. Both-end jacking nearly doubles the effective prestress uniformity.</p>
+<h4>Q2. Why use a parabolic tendon profile?</h4>
+<p>A parabolic profile creates uniform upward forces (hogging) that counteract the parabolic downward gravity load. This balances the bending moment diagram, reducing deflection and minimising concrete stress variation.</p>
+<h4>Q3. What is the purpose of end blocks in prestressed beams?</h4>
+<p>End blocks distribute the concentrated anchorage force over the full beam cross-section, preventing bursting/splitting failures. They are designed using Strut-and-Tie models or Magnel diagrams.</p>
+<h4>Q4. Why are expansion joints needed in bridges?</h4>
+<p>To accommodate thermal expansion/contraction, creep, shrinkage, and seismic movements without inducing damaging stresses in the structure. Without joints, restraint forces can crack deck slabs and damage bearings.</p>
+<h4>Q5. What is scour and why is it critical?</h4>
+<p>Scour is erosion of riverbed sediment around bridge foundations caused by flowing water. It reduces foundation depth, potentially causing collapse. Protection: rip-rap, gabions, sheet pile cutoffs, or deepened foundations below scour depth.</p>
+
+<h2>Chapter 2: Concrete Structures (Q1–Q24)</h2>
+<h4>Q1. Why is concrete weak in tension?</h4>
+<p>Concrete fails in tension at the cement-aggregate interface at only 3–5 MPa, far below its compressive strength of 25–60 MPa. Steel reinforcement (250–500 MPa tensile strength) provides the needed tensile capacity.</p>
+<h4>Q2. What is the water-cement ratio?</h4>
+<p>w/c = weight of water ÷ weight of cement. Lower w/c → higher strength but lower workability. Range: 0.40–0.60. ACI 318 specifies maximum w/c by exposure class (e.g., 0.40 for severe sulfate exposure).</p>
+<h4>Q3. What causes concrete carbonation?</h4>
+<p>CO₂ reacts with Ca(OH)₂ in the cement paste, forming CaCO₃ and lowering pH from ~13 to ~8. This destroys the passive oxide protective layer on steel reinforcement, initiating corrosion. Carbonation depth grows as √time.</p>
+<h4>Q4. What is alkali-silica reaction (ASR)?</h4>
+<p>Reactive silica in aggregate reacts with alkalis (Na⁺, K⁺) in cement pore solution, forming expansive gel that absorbs water and causes map cracking. Prevention: low-alkali cement, fly ash, GGBS, or silica fume addition.</p>
+<h4>Q5. Why do we use minimum reinforcement in concrete members?</h4>
+<p>Minimum steel prevents brittle failure — without it, once concrete cracks, the entire tensile force transfers suddenly to the steel, which may be insufficient. Minimum steel ensures a ductile, warning-giving failure mode.</p>
+
+<h2>Chapter 3: Drainage Works (Q1–Q19)</h2>
+<h4>Q1. What determines pipe material selection for drainage?</h4>
+<p>Key factors: hydraulic capacity, corrosion resistance, structural strength, bedding requirements, cost, installation method. Common materials: PVC (chemical resistance), HDPE (flexible, fused joints), ductile iron (high strength), concrete (large diameter).</p>
+<h4>Q2. What is self-cleansing velocity?</h4>
+<p>Minimum flow velocity to prevent sediment deposition — typically 0.75–1.0 m/s for wastewater. Below this, solids settle and blockages occur. Drainage gradients are designed to achieve self-cleansing at partial flow conditions.</p>
+<h4>Q3. How is pipe flow capacity calculated?</h4>
+<p>Using Manning's equation: <code>Q = (1/n) × A × R^(2/3) × S^(1/2)</code>, where n = roughness, A = cross-section area, R = hydraulic radius, S = slope. For circular pipes running full: A = πd²/4, R = d/4.</p>
+
+<h2>Chapter 4: Earthworks (Q1–Q10)</h2>
+<h4>Q1. What is compaction and why is it critical?</h4>
+<p>Compaction reduces air voids by mechanical energy (rollers, compactors), increasing dry density. Benefits: higher bearing capacity, reduced settlement, lower permeability, improved stability. Specified as % of Maximum Dry Density (MDD) from Proctor test.</p>
+<h4>Q2. Standard vs Modified Proctor test?</h4>
+<p><strong>Standard:</strong> 2.5 kg hammer, 300mm drop, 3 layers, 25 blows/layer, 594 kJ/m³ energy.<br><strong>Modified:</strong> 4.5 kg hammer, 450mm drop, 5 layers, 25 blows/layer, 2700 kJ/m³ energy.<br>Modified gives higher MDD, lower Optimum Moisture Content (OMC).</p>
+<h4>Q3. What is the difference between cut and fill?</h4>
+<p><strong>Cut:</strong> excavating material from high areas to lower the level. <strong>Fill:</strong> placing material to raise levels. Earthwork balance minimises material transport cost. Cut material is reused as fill where appropriate (same or compatible soil type).</p>
+
+<h2>Chapter 5: Piers and Marine Structures (Q1–Q18)</h2>
+<h4>Q1. What are the main loads on marine structures?</h4>
+<p>Hydrostatic pressure, wave action, current drag, wind load, vessel impact (berthing/mooring), earthquake, thermal, and tidal variation. Marine structures also face aggressive chloride exposure requiring enhanced durability measures.</p>
+<h4>Q2. Why use sacrificial anodes for cathodic protection?</h4>
+<p>Sacrificial anodes (zinc, aluminum, magnesium) are more electronegative than steel — they preferentially corrode, providing electrical current that suppresses corrosion of the protected steel structure. Used widely for offshore piles and sheet piling.</p>
+
+<h2>Chapter 6: Roadworks (Q1–Q22)</h2>
+<h4>Q1. Flexible vs rigid pavement?</h4>
+<p><strong>Flexible (asphalt):</strong> distributes loads through granular layers; distress = rutting, fatigue cracking; designed by CBR/AASHTO. <strong>Rigid (concrete):</strong> beam action across subgrade; distress = transverse cracking; higher initial cost but lower maintenance over 30–40 year life.</p>
+<h4>Q2. What is CBR and how is it used?</h4>
+<p>California Bearing Ratio — ratio of test load to a standard load at 2.5mm penetration. Measures subgrade strength. Used in AASHTO and Transport Research Laboratory (TRL) pavement thickness design charts. Low CBR → thicker base course required.</p>
+<h4>Q3. What causes rutting in asphalt?</h4>
+<p>Permanent deformation in wheel tracks due to: (1) subgrade failure from inadequate pavement thickness, (2) asphalt mix instability at high temperature (low aggregate angularity, soft binder), (3) overloading. Remedied by mix redesign or overlay.</p>
+
+<h2>Chapter 7: Pumping Stations (Q1–Q10)</h2>
+<h4>Q1. What determines pump selection?</h4>
+<p>Required flow rate, total dynamic head (static head + friction + velocity head losses), efficiency curves, NPSH (Net Positive Suction Head) to prevent cavitation, reliability requirements, and maintenance access. Centrifugal pumps are most common for drainage.</p>
+
+<h2>Chapter 11: Piles and Foundations (Q1–Q30)</h2>
+<h4>Q1. End-bearing vs friction piles?</h4>
+<p><strong>End-bearing:</strong> load transferred through pile tip to a hard stratum (rock or dense gravel). <strong>Friction (skin friction):</strong> load transferred through shaft skin friction in cohesive or granular soil. <strong>Combined:</strong> both mechanisms contribute.</p>
+<h4>Q2. What is negative skin friction (downdrag)?</h4>
+<p>When surrounding soil settles relative to the pile (e.g., soft clay under new fill), friction acts downward as an additional load on the pile. This can cause pile failure or excessive settlement. Mitigated by bitumen coating on pile shaft.</p>
+<h4>Q3. Pile group efficiency?</h4>
+<p>= Group capacity ÷ (n × single pile capacity). In sand (driven piles): may exceed 1.0 due to densification. In clay (bored piles): typically 0.6–0.8 due to stress overlap and soil remoulding. Minimum spacing typically 2.5–3.0 × pile diameter.</p>
+<h4>Q4. Why is pile load test important?</h4>
+<p>To verify design capacity, identify actual failure mode (shaft friction vs end bearing), and confirm settlement behaviour. Methods: static maintained load test, dynamic pile testing (PDA with CAPWAP analysis), or Osterberg cell test.</p>
+<h4>Q5. What is the effect of groundwater on foundation design?</h4>
+<p>Groundwater reduces effective stress in soil, lowering bearing capacity and increasing settlement. Below water table, buoyancy reduces pile or foundation weight. Excavation in groundwater requires dewatering or waterproof retaining structures.</p>
+
+<h2>Chapter 12: General Questions (Q1–Q14)</h2>
+<h4>Q1. What is value engineering?</h4>
+<p>A systematic approach to improving value by examining function vs cost. Applied during design to achieve required functions at lowest life-cycle cost without compromising quality, safety, or reliability. Saves 5–30% on project cost.</p>
+<h4>Q2. What causes most construction claims?</h4>
+<p>Variations/change orders, differing site conditions, delays and disruptions, acceleration directives, errors in contract documents, scope changes, and unclear specifications. Clear contract drafting and early design completion reduce claims.</p>
+<h4>Q3. What is CDM (Construction Design Management)?</h4>
+<p>UK regulations requiring designers and contractors to eliminate or reduce foreseeable construction hazards. Principal Designer coordinates pre-construction safety; Principal Contractor manages construction phase safety. Applies to all construction projects.</p>
+`
+  },
+  ibc: {
+    title: '🏢 International Building Code 2021 — Full Content',
+    html: `
+<h2>About IBC 2021</h2>
+<p>The <strong>International Building Code 2021</strong>, published by the International Code Council (ICC), provides minimum regulations for building construction to safeguard public health, safety, and welfare. It uses both prescriptive and performance-based provisions.</p>
+
+<h2>Chapter 3: Occupancy Classification</h2>
+<p>Every building is classified by its use/occupancy, which determines fire protection, exit requirements, and allowable height/area.</p>
+<table>
+  <tr><th>Group</th><th>Occupancy Type</th><th>Examples</th></tr>
+  <tr><td><strong>A-1</strong></td><td>Assembly — fixed seating</td><td>Theaters, concert halls</td></tr>
+  <tr><td><strong>A-2</strong></td><td>Assembly — food/drink</td><td>Restaurants, bars, nightclubs</td></tr>
+  <tr><td><strong>A-3</strong></td><td>Assembly — worship/recreation</td><td>Churches, gyms, museums</td></tr>
+  <tr><td><strong>B</strong></td><td>Business</td><td>Offices, banks, clinics</td></tr>
+  <tr><td><strong>E</strong></td><td>Educational</td><td>Schools (K–12), day care ≥6 persons</td></tr>
+  <tr><td><strong>F-1</strong></td><td>Factory — moderate hazard</td><td>Woodworking, automotive assembly</td></tr>
+  <tr><td><strong>H-1 to H-5</strong></td><td>High-Hazard</td><td>Explosive or flammable materials storage</td></tr>
+  <tr><td><strong>I-1 to I-4</strong></td><td>Institutional</td><td>Hospitals, jails, nursing homes, day care ≥5</td></tr>
+  <tr><td><strong>M</strong></td><td>Mercantile</td><td>Retail stores, markets, drug stores</td></tr>
+  <tr><td><strong>R-1</strong></td><td>Residential — transient</td><td>Hotels, motels, boarding houses</td></tr>
+  <tr><td><strong>R-2</strong></td><td>Residential — permanent multi</td><td>Apartments, condominiums</td></tr>
+  <tr><td><strong>R-3</strong></td><td>Residential — 1 & 2 family</td><td>Single-family homes, duplexes</td></tr>
+  <tr><td><strong>S-1</strong></td><td>Storage — moderate hazard</td><td>Warehouses, parking garages</td></tr>
+  <tr><td><strong>U</strong></td><td>Utility/Miscellaneous</td><td>Barns, carports, greenhouses</td></tr>
+</table>
+
+<h2>Chapter 6: Types of Construction</h2>
+<table>
+  <tr><th>Type</th><th>Description</th><th>Fire Resistance</th></tr>
+  <tr><td><strong>I-A</strong></td><td>Noncombustible — highest protection</td><td>Structural: 3 hrs</td></tr>
+  <tr><td><strong>I-B</strong></td><td>Noncombustible — high protection</td><td>Structural: 2 hrs</td></tr>
+  <tr><td><strong>II-A</strong></td><td>Noncombustible — moderate protection</td><td>Structural: 1 hr</td></tr>
+  <tr><td><strong>II-B</strong></td><td>Noncombustible — minimal protection</td><td>Structural: 0 hrs</td></tr>
+  <tr><td><strong>III-A</strong></td><td>Exterior noncombustible, interior combustible</td><td>Exterior: 2 hrs</td></tr>
+  <tr><td><strong>III-B</strong></td><td>Exterior noncombustible, interior combustible</td><td>Exterior: 2 hrs</td></tr>
+  <tr><td><strong>IV (HT)</strong></td><td>Heavy timber — min member sizes</td><td>Heavy timber</td></tr>
+  <tr><td><strong>V-A</strong></td><td>Wood frame — protected</td><td>Structural: 1 hr</td></tr>
+  <tr><td><strong>V-B</strong></td><td>Wood frame — unprotected</td><td>Structural: 0 hrs</td></tr>
+</table>
+
+<h2>Chapter 7: Fire and Smoke Protection</h2>
+<ul>
+  <li><strong>Fire walls:</strong> highest rating, allow for independent structural collapse without spread</li>
+  <li><strong>Fire barriers:</strong> required between occupancies and around high-hazard areas</li>
+  <li><strong>Smoke barriers:</strong> limit smoke migration without full fire separation</li>
+  <li><strong>Smoke partitions:</strong> used in I-2 (hospital) occupancies to allow horizontal evacuation</li>
+  <li>Ratings: <strong>1, 2, 3, or 4 hours</strong> depending on occupancy and construction type</li>
+</ul>
+
+<h2>Chapter 9: Fire Protection Systems</h2>
+<ul>
+  <li><strong>NFPA 13:</strong> standard for commercial sprinkler systems</li>
+  <li><strong>NFPA 13R:</strong> residential systems up to 4 stories</li>
+  <li><strong>NFPA 13D:</strong> one- and two-family dwellings</li>
+  <li>Required in: A, E, F, H, I, M, R (over certain thresholds), S occupancies</li>
+  <li>Sprinklers allow area increases of <strong>200–300%</strong> over non-sprinklered limits</li>
+</ul>
+
+<h2>Chapter 10: Means of Egress</h2>
+<ul>
+  <li><strong>Travel distance limits:</strong> 200–400 ft depending on occupancy and sprinklers</li>
+  <li><strong>Door width:</strong> minimum 32" (34" for accessible) clear width</li>
+  <li><strong>Corridor width:</strong> minimum 44" (36" for low-occupancy)</li>
+  <li><strong>Stair riser:</strong> 4–7 inches; <strong>Tread:</strong> minimum 11 inches</li>
+  <li><strong>Handrail height:</strong> 34–38 inches above stair nosing</li>
+  <li><strong>Occupant load factor:</strong> Assembly standing = 5 sf/person; Office = 100 sf/person</li>
+</ul>
+
+<h2>Chapter 16: Structural Design</h2>
+<ul>
+  <li>Load combinations per <strong>ASCE/SEI 7-22</strong></li>
+  <li><strong>Dead load (D):</strong> self-weight of structure and permanent fixtures</li>
+  <li><strong>Live loads:</strong> Residential 40 psf, Office 50 psf, Assembly 100 psf, Roof 20 psf min</li>
+  <li><strong>Wind loads:</strong> based on ASCE 7 wind speed maps by Risk Category</li>
+  <li><strong>Seismic Design Categories (SDC):</strong> A–F, based on spectral accelerations (Ss, S1) and occupancy</li>
+  <li>Risk Categories: I (low), II (normal), III (significant risk), IV (essential facilities)</li>
+</ul>
+
+<h2>Chapter 18: Soils and Foundations</h2>
+<ul>
+  <li>Allowable bearing pressure depends on soil classification (ASTM D 2487)</li>
+  <li><strong>Table 1806.2:</strong> Presumptive bearing pressures: Rock 12,000 psf; Sand 2,000–3,000 psf; Clay 1,500–4,000 psf</li>
+  <li>Geotechnical investigation required for most projects</li>
+  <li>Special foundation types: spread footings, mat foundations, deep foundations (piles, caissons)</li>
+</ul>
+
+<h2>Chapter 19: Concrete</h2>
+<ul>
+  <li>Governed by <strong>ACI 318-19</strong> (Building Code Requirements for Concrete)</li>
+  <li>Minimum f'c by exposure: 2500 psi (normal); 4000–5000 psi (severe/marine exposure)</li>
+  <li>Concrete cover to reinforcement: 3/4" (interior) to 3" (exposed to weather)</li>
+  <li>Special inspection required for f'c &gt; 5000 psi</li>
+</ul>
+
+<h2>Chapter 22: Steel</h2>
+<ul>
+  <li>Design governed by <strong>AISC 360</strong> (specification for structural steel)</li>
+  <li>Seismic detailing per <strong>AISC 341</strong></li>
+  <li>Common steel grades: <strong>A36</strong> (Fy=36 ksi), <strong>A992</strong> (Fy=50 ksi for W-shapes), <strong>A500</strong> (HSS)</li>
+  <li>Bolts: <strong>A325</strong> (min. 120 ksi), <strong>A490</strong> (min. 150 ksi), <strong>A307</strong> (common bolts)</li>
+  <li>Weld electrodes: <strong>E70XX</strong> (70 ksi minimum tensile strength)</li>
+</ul>
+`
+  }
+};
+
+// ── Open book modal ───────────────────────────────────────
+function openBook(id) {
+  const book = BOOKS[id];
+  if (!book) { alert('Book not found: ' + id); return; }
+  document.getElementById('bookTitle').textContent = book.title;
+  document.getElementById('bookBody').innerHTML = book.html;
+  const modal = document.getElementById('bookModal');
+  modal.style.display = 'flex';
+  modal.classList.add('open');
+  // Reset scroll
+  document.getElementById('bookBody').scrollTop = 0;
+}
+function closeBook() {
+  const modal = document.getElementById('bookModal');
+  modal.style.display = 'none';
+  modal.classList.remove('open');
+}
+
+// ── AI Chat ───────────────────────────────────────────────
+const PLANEX_SYSTEM = `You are Smart Planex AI with deep knowledge of these 3 books:
+
+1. BOQ Engineering Booklet (Iraqi/Kurdish Standards):
+   Formulas: Excavation=L×W×D m³, Foundation=L×W×T m³, Column=L×W×H×Count m³, Slab=(L×W-Openings)×T m³, Lean concrete=L×W m², Steel weight=Length×kg/m (Ø8=0.395, Ø10=0.617, Ø12=0.888, Ø16=1.578, Ø20=2.466, Ø25=3.854 kg/m), Block wall=L×H-Openings m², Plaster=Perimeter×H-Openings m², Tile=area m², Paint=area m²
+
+2. 200 Q&A on Practical Civil Engineering Works by Vincent Chu:
+   Covers bridge works (prestressing, expansion joints, scour), concrete structures (w/c ratio, carbonation, ASR), drainage (Manning's equation, self-cleansing velocity), earthworks (compaction, Proctor test, CBR), roadworks (flexible vs rigid, rutting), piles (end-bearing, skin friction, negative skin friction, pile group efficiency, load testing), marine structures, pumping stations.
+
+3. International Building Code 2021:
+   Occupancy groups (A,B,E,F,H,I,M,R,S,U), Construction types (I-A through V-B with fire ratings), Fire protection (NFPA 13/13R/13D), Means of egress (travel distance, door/stair dimensions), Structural loads (ASCE 7, dead/live/wind/seismic), Soils (bearing pressures), Concrete (ACI 318), Steel (AISC 360/341).
+
+Answer questions with specific formulas, numbers, and examples from these books. Be accurate and detailed.`;
+
+let planexMsgs = [];
+async function aiSend() {
+  const inp = document.getElementById('aiInp');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  addAiMsg('user', text);
+  planexMsgs.push({role:'user', content: text});
+  const tid = addTyping();
+  try {
+    const res = await fetch(`${API}/api/boq/chat`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({message: text, messages: planexMsgs.slice(-20), system: PLANEX_SYSTEM})
+    });
+    const data = await res.json();
+    removeEl(tid);
+    if (data.success) {
+      addAiMsg('bot', data.message);
+      planexMsgs.push({role:'assistant', content: data.message});
+    } else {
+      addAiMsg('bot', '❌ ' + (data.message || 'Error'));
+    }
+  } catch(e) {
+    removeEl(tid);
+    addAiMsg('bot', '❌ Cannot connect to server at localhost:5000. Make sure the backend is running.');
+  }
+}
+function askAI(q) { document.getElementById('aiInp').value = q; aiSend(); }
+function addAiMsg(role, text) {
+  const chat = document.getElementById('aiChat');
+  const div = document.createElement('div');
+  div.className = `ai-msg ${role}`;
+  const fmt = esc(text).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/`(.*?)`/g,'<code style="background:var(--inp);padding:1px 5px;border-radius:4px;font-family:monospace;font-size:12px">$1</code>').replace(/\n/g,'<br>');
+  if (role==='user') {
+    div.innerHTML = `<div class="ai-bubble" style="background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;border-radius:12px 12px 4px 12px">${esc(text).replace(/\n/g,'<br>')}</div>`;
+  } else {
+    div.innerHTML = `<img src="../../logo.png" class="msg-av" alt="ENGINex" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);flex-shrink:0" onerror="this.style.display='none'"/><div class="ai-bubble">${fmt}</div>`;
+  }
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+function addTyping() {
+  const id = 'typ' + Date.now();
+  const chat = document.getElementById('aiChat');
+  const div = document.createElement('div');
+  div.className = 'ai-msg bot'; div.id = id;
+  div.innerHTML = `<img src="../../logo.png" class="msg-av" alt="ENGINex" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);flex-shrink:0" onerror="this.style.display='none'"/><div class="ai-bubble" style="padding:12px 16px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>`;
+  chat.appendChild(div); chat.scrollTop = chat.scrollHeight; return id;
+}
+function removeEl(id) { document.getElementById(id)?.remove(); }
+function esc(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+</script>
+</body>
+</html>

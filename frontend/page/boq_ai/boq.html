@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.setAttribute("data-theme",localStorage.getItem("ti-theme")||"dark");</script><!-- anti-flash -->
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>BOQ AI — ENGINex</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+<link rel="stylesheet" href="../../ti.css"/>
+<script src="../../ti.js" defer></script>
+<style>
+html,body{height:100%;overflow:hidden}
+.page-wrap{display:flex;height:100vh;overflow:hidden}
+.main-wrap{flex:1;margin-left:240px;display:flex;flex-direction:column;height:100vh;overflow:hidden;transition:margin-left .3s}
+.main-wrap.sb-closed{margin-left:62px}
+.chat-area{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.chat-msgs{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.chat-foot{flex-shrink:0;background:var(--tb-bg);border-top:1px solid var(--brd);padding:14px 20px}
+.input-bar{display:flex;align-items:center;background:var(--inp);border:1px solid var(--brd);border-radius:26px;padding:8px 8px 8px 18px;gap:8px;max-width:820px;margin:0 auto;transition:border-color .18s}
+.input-bar:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
+.input-bar input{flex:1;background:transparent;border:none;color:var(--txt);font-size:15px;outline:none;font-family:inherit}
+.input-bar input::placeholder{color:var(--txt3)}
+.send-btn{background:linear-gradient(135deg,var(--acc),var(--acc2));border:none;color:#fff;border-radius:20px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;flex-shrink:0}
+.send-btn:hover{opacity:.85}.send-btn:disabled{opacity:.4;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:7px;max-width:820px;margin:10px auto 0}
+.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;padding:30px 20px;min-height:0}
+.welcome-logo{width:90px;height:90px;border-radius:22px;object-fit:cover;margin-bottom:16px;box-shadow:0 0 30px var(--glow);border:2px solid var(--acc)}
+.msg{display:flex;gap:10px;animation:fadeUp .25s ease}.msg.user{flex-direction:row-reverse}
+.msg-av{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);flex-shrink:0;margin-top:4px}
+.msg-av-u{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#2563eb);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:4px}
+.bubble{max-width:72%;padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.msg.bot .bubble{background:var(--card);border:1px solid var(--brd);color:var(--txt);border-radius:4px 16px 16px 16px}
+.msg.user .bubble{background:linear-gradient(135deg,#2563eb,var(--acc));color:#fff;border-radius:16px 4px 16px 16px}
+.tdots{display:flex;gap:5px;padding:4px 0}.tdot{width:8px;height:8px;background:var(--txt3);border-radius:50%;animation:bounce 1.2s infinite}
+.tdot:nth-child(2){animation-delay:.18s}.tdot:nth-child(3){animation-delay:.36s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="sidebar" id="sidebar">
+    <div class="sb-logo-area">
+      <img src="../../logo.png" class="sb-logo-img" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="sb-logo-name">ENGINex</span>
+    </div>
+    <div class="sb-nav">
+      <a href="../../index.html" class="sb-btn"><i class="bi bi-house-fill"></i><span>Home</span></a>
+      <a href="../../page/boq_ai/boq.html" class="sb-btn active"><i class="bi bi-calculator-fill"></i><span>BOQ AI</span></a>
+      <a href="../../page/field_team/field.html" class="sb-btn"><i class="bi bi-people-fill"></i><span>Field Team</span></a>
+            <a href="../../page/job/job.html" class="sb-btn"><i class="bi bi-briefcase-fill"></i><span>Job Center</span></a>
+      <a href="../../page/library/index.html" class="sb-btn"><i class="bi bi-book-half"></i><span>Library</span></a>
+      <a href="../../page/news/news.html" class="sb-btn"><i class="bi bi-megaphone-fill"></i><span>News</span></a>
+      <a href="../../page/estate/estate.html" class="sb-btn"><i class="bi bi-buildings-fill"></i><span>Estate</span></a>
+      <a href="../../page/album/index.html" class="sb-btn"><i class="bi bi-mortarboard-fill"></i><span>Courses</span></a>
+      <a href="../../page/club/club.html" class="sb-btn"><i class="bi bi-award-fill"></i><span>ENGINex Club</span></a>
+      <a href="../../page/materials/mat.html" class="sb-btn"><i class="bi bi-bricks"></i><span>Materials</span></a>
+      <a href="../../page/calculator/calc.html" class="sb-btn"><i class="bi bi-calculator"></i><span>Calculator</span></a>
+      <a href="../../page/contact/contact.html" class="sb-btn"><i class="bi bi-envelope-fill"></i><span>Contact</span></a>
+      <a href="../../page/profile/profile.html" class="sb-btn"><i class="bi bi-person-circle"></i><span>My Profile</span></a>
+    </div>
+    <div class="sb-footer">
+      <button class="sb-theme-btn" onclick="TI_toggleTheme()">
+        <i class="bi bi-moon-fill"></i><span> Dark Mode</span>
+      </button>
+      <div class="sb-footer-txt">ENGINex Platform</div>
+    </div>
+  </div>
+  <div class="main-wrap" id="mainWrap">
+    <div class="topbar" id="topbar">
+      <button class="tog-btn" onclick="toggleSB()"><i class="bi bi-list"></i></button>
+      <img src="../../logo.png" class="tb-logo" alt="ENGINex" onerror="this.style.display='none'"/>
+      <span class="tb-title">🧮 BOQ AI</span><span class="tb-badge">Claude Powered</span>
+      <div class="tb-right">
+        <button class="tb-btn" onclick="clearChat()"><i class="bi bi-plus-lg"></i> New</button>
+        <button class="tb-theme-btn" id="topbarThemeBtn" onclick="TI_toggleTheme()">
+          <i class="bi bi-moon-fill" id="topbarThemeIcon"></i>
+          <span id="topbarThemeLabel"> Dark Mode</span>
+        </button>
+      </div>
+    </div>
+    <div class="chat-area">
+      <div class="chat-msgs" id="chatMsgs">
+        <div class="welcome" id="welcomeScreen">
+          <img src="../../logo.png" class="welcome-logo" alt="ENGINex" onerror="this.style.display='none'"/>
+          <h1>BOQ AI Assistant</h1>
+          <p>Bill of Quantities expert for civil &amp; structural engineering based on Iraqi Engineering Standards.</p>
+          <div class="chips">
+            <span class="chip" onclick="useChip(this)">Foundation: 12×8m, 0.5m thick</span>
+            <span class="chip" onclick="useChip(this)">Column: 0.4×0.4m, 3m, 14 columns</span>
+            <span class="chip" onclick="useChip(this)">Steel Ø16mm, 200m total length</span>
+            <span class="chip" onclick="useChip(this)">Tile area for 5×6m room</span>
+            <span class="chip" onclick="useChip(this)">Plaster: perimeter 28m, height 3m</span>
+            <span class="chip" onclick="useChip(this)">All BOQ formulas table</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat-foot">
+        <div class="input-bar">
+          <input id="inp" type="text" placeholder="Ask BOQ AI — formulas, quantities, calculations..." onkeydown="if(event.key==='Enter')send()"/>
+          <button class="send-btn" id="sendBtn" onclick="send()"><i class="bi bi-send-fill"></i></button>
+        </div>
+        <div class="chips">
+          <span class="chip" onclick="useChip(this)">Excavation volume</span>
+          <span class="chip" onclick="useChip(this)">Slab/roof concrete</span>
+          <span class="chip" onclick="useChip(this)">Block wall area</span>
+          <span class="chip" onclick="useChip(this)">Paint quantity</span>
+          <span class="chip" onclick="useChip(this)">Beam volume</span>
+          <span class="chip" onclick="useChip(this)">Waterproofing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function toggleSB() {
+  var s = document.getElementById("sidebar");
+  var m = document.getElementById("mainWrap");
+  s.classList.toggle("closed");
+  if (m) m.classList.toggle("sb-closed");
+}
+</script>
+<script>
+const API='http://localhost:5000';
+let msgs=[],started=false;
+function useChip(el){document.getElementById('inp').value=el.textContent;send();}
+function clearChat(){msgs=[];started=false;document.getElementById('chatMsgs').innerHTML='<div class="welcome" id="welcomeScreen"><img src="../../logo.png" class="welcome-logo" alt="ENGINex" onerror="this.style.display=\'none\'"/><h1>BOQ AI Assistant</h1><p>Bill of Quantities expert for civil &amp; structural engineering.</p><div class="chips"><span class="chip" onclick="useChip(this)">Foundation: 12×8m, 0.5m thick</span><span class="chip" onclick="useChip(this)">Steel Ø16mm, 200m total length</span><span class="chip" onclick="useChip(this)">All BOQ formulas table</span></div></div>';}
+async function send(){
+  var inp=document.getElementById('inp'),t=inp.value.trim();if(!t)return;
+  var ws=document.getElementById('welcomeScreen');if(ws)ws.remove();started=true;
+  inp.value='';document.getElementById('sendBtn').disabled=true;
+  addMsg('user',t);msgs.push({role:'user',content:t});
+  var tid=addTyp();
+  try{
+    var r=await fetch(API+'/api/boq/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t,messages:msgs.slice(-20)})});
+    var d=await r.json();rmEl(tid);
+    if(d.success){addMsg('bot',d.message);msgs.push({role:'assistant',content:d.message});}
+    else addMsg('bot','❌ '+d.message);
+  }catch(e){rmEl(tid);addMsg('bot','❌ Cannot connect to server on port 5000. Make sure the backend is running: cd backend && python app.py');}
+  document.getElementById('sendBtn').disabled=false;inp.focus();
+}
+function addMsg(r,t){
+  var c=document.getElementById('chatMsgs'),d=document.createElement('div');
+  d.className='msg '+r;
+  var fmt=esc(t).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/`(.*?)`/g,'<code style="background:var(--inp);padding:1px 5px;border-radius:4px;font-family:monospace;font-size:.85em">$1</code>').replace(/\n/g,'<br>');
+  if(r==='user') d.innerHTML='<div class="bubble">'+esc(t)+'</div><div class="msg-av-u">👤</div>';
+  else d.innerHTML='<img src="../../logo.png" class="msg-av" onerror="this.style.display=\'none\'"/><div class="bubble">'+fmt+'</div>';
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function addTyp(){var id='t'+Date.now(),c=document.getElementById('chatMsgs'),d=document.createElement('div');d.className='msg bot';d.id=id;d.innerHTML='<img src="../../logo.png" class="msg-av" onerror="this.style.display=\'none\'"/><div class="bubble"><div class="tdots"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div></div>';c.appendChild(d);c.scrollTop=c.scrollHeight;return id;}
+function rmEl(id){var e=document.getElementById(id);if(e)e.remove();}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+</script>
+</body></html>
